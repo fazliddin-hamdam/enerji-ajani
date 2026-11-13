@@ -1,0 +1,57 @@
+VİDEO METNİ (kısa, yaklaşık 5 dakika)
+=====================================
+
+Çekim: sunumu aç (tam ekran), Win + Alt + R ile kaydı başlat/durdur. Hata yaparsan son cümleyi tekrar söyle, sonra kes.
+Sunum: https://claude.ai/artifact/WQZ22dSDxVTcZFHbJ43sgQ   (12 slayt, sağ ok ile ilerle)
+Kayıt sırasında hiçbir şey çalıştırma.
+
+
+SLAYT 1 - Kapak
+Merhaba, ben [Ad Soyad]. Bu videoda bir iş yerinin elektrik faturasını yapay zekâ ile düşürmeyi anlatacağım ve onu basit bir kuralla yarıştıracağım.
+
+SLAYT 2 - Bir iş yeri düşünün
+Elektrik gece ucuz, akşam pahalı. Ayın en yüksek anlık kullanımına da ceza var. Üstelik araçlar dolmalı, makineler işini bitirmeli. Soru şu: bunları ne zaman çalıştıralım ki fatura en düşük olsun?
+
+SLAYT 3 - İki aday
+İki aday var. Mekanik kural saate bakar: gece bataryayı doldur, akşam boşalt. Yapay zekâ ajanı ise durumu görür ve öğrendiğine göre karar verir. Ajan bu kuraldan daha ucuza yönetebilir mi?
+
+SLAYT 4 - Çırak
+Ajan, deneyerek öğrenen bir çırak gibi: bakar, karar verir, ödül ya da ceza alır ve deftere yazar. O deftere Q tablosu diyoruz.
+
+SLAYT 5 - Neye bakıyor
+Saate, fiyata, batarya doluluğuna, zirveye ve bekleyen işe bakar. Her dört saatte bir bataryayı ve işlerin ne kadar çalışacağını seçer.
+
+SLAYT 6 - Ödül ve ceza
+Her şey liraya çevrilir: fatura, zirve cezası, araç dolmazsa ceza, iş gecikirse ceza. Ödül, "hiçbir şey yapmasaydım ödeyeceğimden ne kadar az ödedim". Güvenlik filtresi yok; ceza gerçekten yazılır.
+
+SLAYT 7 - Defter
+İşte gerçek defterden bir parça. Sayı sıfıra yakınsa karar ucuz; turuncu, ajanın seçimi. Sabah ucuzken şarj, akşam pahalıyken boşaltma. Bunu kimse yazmadı.
+
+SLAYT 8 - Eğitim
+Ajan elli bin sanal gün yaşadı. Beş ayrı ajan öğrendi, ortalamalarını aldık. Testi hiç görmediği günlerde yaptık.
+
+SLAYT 9 - İlk deneme
+İlk deneme başarısızdı: kararın bedeli geç ortaya çıkınca ajan şaşırdı. Kararları dört saatlik bloklara bölünce düzeldi.
+
+SLAYT 10 - Karşılaştırma
+Sonuç: hiçbir şey yapmazsak günde 4.975 lira. Basit kural 4.817. Ajan 4.759. Yani ajan günde yaklaşık 55 lira ucuz ve zirveyi 214'ten 141 kilovata indirdi. Araçlar doldu, işler zamanında bitti.
+
+SLAYT 11 - Ama dürüst olalım
+İyi yazılmış bir kural yüzde bir, optimizasyon yöntemi yüzde üç daha ucuz çıktı. Güvenlik filtresi açıkken basit kural da ajandan iyiydi.
+
+SLAYT 12 - Ne öğrendik
+Ajan işe yarıyor ve basit kuralı geçiyor, ama her zaman en iyisi değil. Önce basit bir kural kurun, ajanı ona karşı deneyin.
+(Kod bölümü çekmeyeceksen burada "Dinlediğiniz için teşekkürler" de ve bitir.)
+
+
+SUNUMDAN SONRA: PROJENİN İÇİ (1,5 dakika, AYRI KLİP olarak çek, VS Code'da)
+Neden sonda: izleyici önce hikâyeyi ve sonucu görsün. Neden ayrı klip: Win + Alt + R tek pencere kaydeder; montajda sunumun arkasına ekle.
+Hazırlık: VS Code'da Desktop\IsYeri_Enerji_Ajani klasörü açık; isyeri_simulator.py, blok_ajan2.py, ajanlar.py sekmeleri açık; yazı büyük.
+
+Geçiş: Şimdi kısaca projenin içine bakalım.
+Klasör (sol panel): Her şey tek klasörde. mikro_sebeke kodun kendisi, tests 67 test, cikti_v3 bütün sonuç tabloları, docs notlarım, sunum bu sunumun dosyaları.
+isyeri_simulator.py, 489. satır: Maliyet burada hesaplanıyor: fatura, zirve cezası, araç cezası, gecikme cezası. 505'te hepsi toplanıyor, 507-509'da da ajanın ödülü.
+blok_ajan2.py, 118. satır: Eğitim döngüsü bu. Her dört saatte bir ajan karar veriyor, ödül birikiyor, sonra defter güncelleniyor.
+ajanlar.py, 111. satır: Defterin güncellenmesi tek satır: bugünkü ödül artı ileride beklenen en iyi ödül.
+(İsteğe bağlı) cikti_v3\tablo_asama7.csv: Sunumdaki sayılar buradan geliyor.
+Kapanış: Kodların ve sonuçların hepsi bu klasörde, testlerle doğrulandı. Dinlediğiniz için teşekkürler.

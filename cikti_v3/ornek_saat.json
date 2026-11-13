@@ -1,0 +1,222 @@
+{
+ "saat8": {
+  "hepsini şimdi çalıştır": {
+   "saat_ozet": {
+    "cekis_kw": 152.67,
+    "ev_kw": 22.0,
+    "makine_kw": 31.0,
+    "fatura_tl": 294.72,
+    "demant_tl": 0.0,
+    "yipranma_tl": 0.0,
+    "ev_ceza_tl": 0.0,
+    "gecikme_ceza_tl": 0.0,
+    "ev_seviye": [
+     2,
+     2,
+     2,
+     2
+    ],
+    "makine_calisan": [
+     true,
+     false,
+     false
+    ],
+    "fatura_referans_tl": 360.36,
+    "odul": 65.64
+   },
+   "gun_sonu": {
+    "toplam": 4914.7,
+    "fatura": 4914.7,
+    "demant": 0.0,
+    "yipranma": 0.0,
+    "ev_ceza": 0.0,
+    "gecikme_ceza": 0.0
+   }
+  },
+  "durum": {
+   "saat": 8,
+   "fiyat_gozlenen": 1.97,
+   "soc": 0.5,
+   "aylik_tepe_kw": 160.6,
+   "ev": [
+    {
+     "kalan_kwh": 15.7,
+     "kalan_saat": 3
+    },
+    {
+     "kalan_kwh": 22.7,
+     "kalan_saat": 5
+    },
+    null,
+    null
+   ],
+   "makine": [
+    {
+     "hazir": true,
+     "kalan_saat": 4,
+     "teslime_saat": 10
+    },
+    {
+     "hazir": true,
+     "kalan_saat": 5,
+     "teslime_saat": 14
+    },
+    {
+     "hazir": true,
+     "kalan_saat": 3,
+     "teslime_saat": 12
+    }
+   ],
+   "yarin_fiyat_min_max": [
+    1.05,
+    5.92
+   ]
+  },
+  "ertele (hepsini kapat)": {
+   "saat_ozet": {
+    "cekis_kw": 101.17,
+    "ev_kw": 0.0,
+    "makine_kw": 1.5,
+    "fatura_tl": 195.3,
+    "demant_tl": 0.0,
+    "yipranma_tl": 0.0,
+    "ev_ceza_tl": 0.0,
+    "gecikme_ceza_tl": 0.0,
+    "ev_seviye": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "makine_calisan": [
+     false,
+     false,
+     false
+    ],
+    "fatura_referans_tl": 360.36,
+    "odul": 165.05
+   },
+   "gun_sonu": {
+    "toplam": 4924.2,
+    "fatura": 4924.2,
+    "demant": 0.0,
+    "yipranma": 0.0,
+    "ev_ceza": 0.0,
+    "gecikme_ceza": 0.0
+   }
+  }
+ },
+ "saat10": {
+  "hepsini şimdi çalıştır": {
+   "saat_ozet": {
+    "cekis_kw": 125.83,
+    "ev_kw": 23.94,
+    "makine_kw": 65.0,
+    "fatura_tl": 269.66,
+    "demant_tl": 0.0,
+    "yipranma_tl": 0.0,
+    "ev_ceza_tl": 0.0,
+    "gecikme_ceza_tl": 0.0,
+    "ev_seviye": [
+     2,
+     2,
+     2,
+     2
+    ],
+    "makine_calisan": [
+     true,
+     true,
+     true
+    ],
+    "fatura_referans_tl": 269.66,
+    "odul": -0.0
+   },
+   "gun_sonu": {
+    "toplam": 4914.7,
+    "fatura": 4914.7,
+    "demant": 0.0,
+    "yipranma": 0.0,
+    "ev_ceza": 0.0,
+    "gecikme_ceza": 0.0
+   }
+  },
+  "durum": {
+   "saat": 10,
+   "fiyat_gozlenen": 1.98,
+   "soc": 0.5,
+   "aylik_tepe_kw": 160.6,
+   "ev": [
+    {
+     "kalan_kwh": 0.0,
+     "kalan_saat": 1
+    },
+    {
+     "kalan_kwh": 1.8,
+     "kalan_saat": 3
+    },
+    {
+     "kalan_kwh": 19.8,
+     "kalan_saat": 3
+    },
+    {
+     "kalan_kwh": 28.4,
+     "kalan_saat": 4
+    }
+   ],
+   "makine": [
+    {
+     "hazir": true,
+     "kalan_saat": 2,
+     "teslime_saat": 8
+    },
+    {
+     "hazir": true,
+     "kalan_saat": 5,
+     "teslime_saat": 12
+    },
+    {
+     "hazir": true,
+     "kalan_saat": 2,
+     "teslime_saat": 10
+    }
+   ],
+   "yarin_fiyat_min_max": [
+    1.05,
+    5.92
+   ]
+  },
+  "ertele (hepsini kapat)": {
+   "saat_ozet": {
+    "cekis_kw": 38.39,
+    "ev_kw": 0.0,
+    "makine_kw": 1.5,
+    "fatura_tl": 82.27,
+    "demant_tl": 0.0,
+    "yipranma_tl": 0.0,
+    "ev_ceza_tl": 0.0,
+    "gecikme_ceza_tl": 0.0,
+    "ev_seviye": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "makine_calisan": [
+     false,
+     false,
+     false
+    ],
+    "fatura_referans_tl": 269.66,
+    "odul": 187.38
+   },
+   "gun_sonu": {
+    "toplam": 4911.1,
+    "fatura": 4911.1,
+    "demant": 0.0,
+    "yipranma": 0.0,
+    "ev_ceza": 0.0,
+    "gecikme_ceza": 0.0
+   }
+  }
+ }
+}

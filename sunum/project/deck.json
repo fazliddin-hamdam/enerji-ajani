@@ -1,0 +1,50 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-13T02:45:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Elektrik Faturasını Yapay Zekâ ile Düşürmek",
+  "order": [
+    "kapak",
+    "sorun",
+    "kural",
+    "ajan",
+    "bakis",
+    "odul",
+    "defter",
+    "egitim",
+    "ilkdeneme",
+    "karsilastirma",
+    "durust",
+    "sonuc"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Sorun: değişen fiyat, zirve cezası ve iki aday.",
+      "start": "kapak"
+    },
+    "s2": {
+      "description": "Ajan nasıl öğreniyor: ödül, ceza, defter ve eğitim.",
+      "start": "ajan"
+    },
+    "s3": {
+      "description": "Sonuç ve dürüst okuma.",
+      "start": "karsilastirma"
+    }
+  },
+  "faces": {
+    "dm-sans": {
+      "family": "DM Sans",
+      "href": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

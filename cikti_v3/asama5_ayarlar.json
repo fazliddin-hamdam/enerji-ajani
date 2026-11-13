@@ -1,0 +1,24 @@
+{
+ "kural": {
+  "esik": 2.6,
+  "marj": 6.0,
+  "tavan_kw": 200.0,
+  "sarj_bas": 2,
+  "sarj_bit": 5,
+  "desarj_bas": 16,
+  "desarj_bit": 22,
+  "sarj_idx": 0,
+  "desarj_idx": 3
+ },
+ "kenarda": [
+  "esik",
+  "marj",
+  "tavan_kw",
+  "sarj_bas",
+  "sarj_bit",
+  "desarj_bas",
+  "desarj_bit",
+  "sarj_idx",
+  "desarj_idx"
+ ]
+}

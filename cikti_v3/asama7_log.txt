@@ -1,0 +1,19 @@
+[ayar 6 sn] {"sarj_bas": 1, "sarj_bit": 6, "desarj_bas": 17, "desarj_bit": 22, "sarj_idx": 1, "desarj_idx": 3}
+[egitim bitti 150 sn]
+                                           toplam  fatura  demant  yipranma  ev_ceza  gecikme_ceza  ev_hedef_orani  ev_eksik_kwh  makine_gecikme_saat  tepe_kw  toplam_std
+yontem                                                                                                                                                                    
+Referans: hiçbir þey yönetilmiyor          4975.4  4260.4   715.0       0.0      0.0           0.0             1.0           0.0                  0.0    214.5         NaN
+Mekanik kural (saat programý)              4817.4  4008.7   715.0      93.7      0.0           0.0             1.0           0.0                  0.0    214.5         NaN
+Ajan q_learning - tek ajan (5 tohum ort.)  4794.9  4296.6   487.5      10.3      0.5           0.0             1.0           4.8                  0.0    146.3        37.2
+Ajan q_learning - topluluk                 4759.1  4287.6   468.2       2.9      0.5           0.0             1.0           4.4                  0.0    140.5         NaN
+Ajan sarsa - tek ajan (5 tohum ort.)       4774.1  4287.3   481.8       4.4      0.5           0.0             1.0           4.9                  0.0    144.6        15.2
+Ajan sarsa - topluluk                      4763.6  4289.3   471.8       2.0      0.5           0.0             1.0           4.9                  0.0    141.5         NaN
+akis                                         3000    3001    3002    3003
+yontem                                                                   
+Referans: hiçbir þey yönetilmiyor          4948.0  4928.9  5004.9  5019.8
+Mekanik kural (saat programý)              4789.1  4776.7  4844.0  4859.9
+Ajan q_learning - tek ajan (5 tohum ort.)  4776.4  4770.9  4787.7  4844.8
+Ajan q_learning - topluluk                 4735.8  4733.4  4758.8  4808.5
+Ajan sarsa - tek ajan (5 tohum ort.)       4752.7  4755.9  4772.1  4815.7
+Ajan sarsa - topluluk                      4748.4  4740.8  4760.1  4805.2
+toplam sure 153 sn

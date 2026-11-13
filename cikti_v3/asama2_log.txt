@@ -1,0 +1,18 @@
+[ayar 64 sn] esik={'ucuz': 2.2, 'pahali': 4.0, 'sarj_idx': 1, 'desarj_idx': 3} edf={'esik': 3.4, 'marj': 4.0, 'tavan_kw': 175.0, 'ucuz': 2.0, 'pahali': 3.5} mpc_terminal=3.0
+                                toplam  fatura  demant  yipranma  ev_ceza  gecikme_ceza  tepe_kw  ev_hedef_orani  ev_eksik_kwh  makine_gecikme_saat  ev_reddedilen
+yontem                                                                                                                                                            
+Kontrolsüz (kalkansýz)          4975.4  4260.4   715.0       0.0      0.0           0.0    214.5             1.0           0.0                  0.0           18.2
+Kontrolsüz + kalkanlar          4775.9  4271.7   504.2       0.0      0.0           0.0    151.3             1.0           0.0                  0.0           18.2
+Eþik kuralý (ayarlý)            4698.9  4111.5   537.5      49.9      0.0           0.0    161.3             1.0           0.0                  0.0           18.2
+EDF zamanlayýcý (ayarlý)        4659.5  4085.6   509.5      64.4      0.0           0.0    152.9             1.0           0.0                  0.0           18.2
+MPC (MILP, 24 saat)             4494.4  3891.0   467.2     136.1      0.0           0.0    140.2             1.0           0.0                  0.0           18.2
+Üst sýnýr (LP, mükemmel bilgi)  4331.7     NaN     NaN       NaN      NaN           NaN    118.5             NaN           NaN                  NaN            NaN
+akis                              3000    3001    3002    3003
+yontem                                                        
+Kontrolsüz (kalkansýz)          4948.0  4928.9  5004.9  5019.8
+Kontrolsüz + kalkanlar          4725.7  4761.1  4801.8  4815.2
+Eþik kuralý (ayarlý)            4659.8  4696.8  4676.9  4762.1
+EDF zamanlayýcý (ayarlý)        4638.5  4637.5  4642.7  4719.5
+MPC (MILP, 24 saat)             4470.3  4465.6  4482.6  4559.1
+Üst sýnýr (LP, mükemmel bilgi)  4323.8  4302.5  4322.0  4378.4
+toplam süre 178 sn

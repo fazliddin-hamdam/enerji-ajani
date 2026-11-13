@@ -1,0 +1,43 @@
+varyant,yontem,toplam,ev_hedef_orani,makine_gecikme_saat
+"ceza düşük (EV 5, gecikme 75)",Kontrolsüz (kalkansız),4970.4835493622995,1.0,0.0
+"ceza düşük (EV 5, gecikme 75)",Kontrolsüz + kalkanlar,4780.994503054016,1.0,0.0
+"ceza düşük (EV 5, gecikme 75)",EDF (yeniden ayarlı),4670.059034903407,1.0,0.0
+"ceza düşük (EV 5, gecikme 75)",MPC,4513.260546182617,1.0,0.0
+"ceza düşük (EV 5, gecikme 75)",Blok ajanı (düz),4699.597803749671,1.0,0.0
+"ceza düşük (EV 5, gecikme 75)",Blok ajanı (temkinli),4694.408151888446,1.0,0.0
+"ceza yüksek (EV 20, gecikme 300)",Kontrolsüz (kalkansız),4970.4835493622995,1.0,0.0
+"ceza yüksek (EV 20, gecikme 300)",Kontrolsüz + kalkanlar,4780.994503054016,1.0,0.0
+"ceza yüksek (EV 20, gecikme 300)",EDF (yeniden ayarlı),4670.059034903407,1.0,0.0
+"ceza yüksek (EV 20, gecikme 300)",MPC,4508.051562977276,1.0,0.0
+"ceza yüksek (EV 20, gecikme 300)",Blok ajanı (düz),4699.597803749671,1.0,0.0
+"ceza yüksek (EV 20, gecikme 300)",Blok ajanı (temkinli),4694.408151888446,1.0,0.0
+"EV seyrek (x0,5)",Kontrolsüz (kalkansız),4834.113174124914,1.0,0.0
+"EV seyrek (x0,5)",Kontrolsüz + kalkanlar,4623.9275788412415,1.0,0.0
+"EV seyrek (x0,5)",EDF (yeniden ayarlı),4503.28096883049,1.0,0.0
+"EV seyrek (x0,5)",MPC,4370.209383855359,1.0,0.0
+"EV seyrek (x0,5)",Blok ajanı (düz),4529.982057537244,1.0,0.0
+"EV seyrek (x0,5)",Blok ajanı (temkinli),4521.62649620382,1.0,0.0
+"EV yoğun (x1,5)",Kontrolsüz (kalkansız),5052.170906101095,1.0,0.0
+"EV yoğun (x1,5)",Kontrolsüz + kalkanlar,4848.858542607691,1.0,0.0
+"EV yoğun (x1,5)",EDF (yeniden ayarlı),4719.00176433757,1.0,0.0
+"EV yoğun (x1,5)",MPC,4568.756964835067,1.0,0.0
+"EV yoğun (x1,5)",Blok ajanı (düz),4738.958730633391,1.0,0.0
+"EV yoğun (x1,5)",Blok ajanı (temkinli),4741.53532025351,1.0,0.0
+fiyat oynaklığı düşük,Kontrolsüz (kalkansız),4910.280287874789,1.0,0.0
+fiyat oynaklığı düşük,Kontrolsüz + kalkanlar,4714.97413109887,1.0,0.0
+fiyat oynaklığı düşük,EDF (yeniden ayarlı),4611.578307252234,1.0,0.0
+fiyat oynaklığı düşük,MPC,4481.145045385773,1.0,0.0
+fiyat oynaklığı düşük,Blok ajanı (düz),4605.037668333689,1.0,0.0
+fiyat oynaklığı düşük,Blok ajanı (temkinli),4594.491437244578,1.0,0.0
+fiyat oynaklığı yüksek,Kontrolsüz (kalkansız),5021.166273554875,1.0,0.0
+fiyat oynaklığı yüksek,Kontrolsüz + kalkanlar,4828.812332505688,1.0,0.0
+fiyat oynaklığı yüksek,EDF (yeniden ayarlı),4722.264463932869,1.0,0.0
+fiyat oynaklığı yüksek,MPC,4546.504751532522,1.0,0.0
+fiyat oynaklığı yüksek,Blok ajanı (düz),4748.688914729848,1.0,0.0
+fiyat oynaklığı yüksek,Blok ajanı (temkinli),4735.830882659329,1.0,0.0
+ana dünya (referans),Kontrolsüz (kalkansız),4970.4835493622995,1.0,0.0
+ana dünya (referans),Kontrolsüz + kalkanlar,4780.994503054016,1.0,0.0
+ana dünya (referans),EDF (yeniden ayarlı),4670.059034903407,1.0,0.0
+ana dünya (referans),MPC,4500.717181105219,1.0,0.0
+ana dünya (referans),Blok ajanı (düz),4699.597803749671,1.0,0.0
+ana dünya (referans),Blok ajanı (temkinli),4694.408151888446,1.0,0.0

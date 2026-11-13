@@ -1,0 +1,27 @@
+[ayar 18 sn] {"edf0": {"esik": 3.4, "marj": 8.0, "tavan_kw": 175.0, "ucuz": 2.0, "pahali": 3.5}, "esik0": {"ucuz": 2.6, "pahali": 4.5, "sarj_idx": 1, "desarj_idx": 4}, "edfsb": {"esik": 2.6, "marj": 8.0, "tavan_kw": 175.0, "sarj_bas": 2, "sarj_bit": 6, "desarj_bas": 17, "desarj_bit": 21, "sarj_idx": 0, "desarj_idx": 4}, "saat": {"sarj_bas": 2, "sarj_bit": 6, "desarj_bas": 17, "desarj_bit": 21, "sarj_idx": 0, "desarj_idx": 4}}
+[egitim bitti 156 sn]
+                                      toplam  fatura  demant  yipranma  ev_ceza  gecikme_ceza  ev_hedef_orani  ev_eksik_kwh  makine_gecikme_saat  tepe_kw
+yontem                                                                                                                                                   
+Kontrolsüz                            4988.3  4245.6   408.4       0.0     37.3         297.1             0.9         335.3                178.2    122.5
+Saat programý (mekanik)               4657.2  3996.3   408.4     176.6     17.5          58.3             0.9         157.9                 35.0    122.5
+Eþik kuralý                           5098.9  4001.9   378.7      94.5    120.9         502.9             0.7        1088.5                301.8    113.6
+EDF zamanlayýcý                       4839.3  4079.6   386.0      80.2     27.2         266.2             0.9         245.1                159.8    115.8
+EDF + saat bataryasý                  4653.2  3992.0   408.4     176.6     17.9          58.3             0.9         160.7                 35.0    122.5
+MPC (MILP)                            4594.2  3914.5   398.6     131.3     41.5         108.3             0.4         373.9                 65.0    119.6
+Ajan q_learning - tek (5 tohum ort.)  4798.0  4114.5   407.6      93.8     26.3         155.8             0.9         236.3                 93.5    122.3
+Ajan q_learning - topluluk            4818.2  4117.5   408.3      89.6     26.5         176.2             0.9         238.3                105.8    122.5
+Ajan sarsa - tek (5 tohum ort.)       4764.7  4092.8   408.3      98.3     24.1         141.2             0.9         216.6                 84.8    122.5
+Ajan sarsa - topluluk                 4680.4  4036.9   408.4     116.4     20.0          98.8             0.9         180.2                 59.2    122.5
+akis                                    3000    3001    3002    3003
+yontem                                                              
+Kontrolsüz                            5055.7  4991.3  4947.7  4958.7
+Saat programý (mekanik)               4634.0  4660.0  4668.8  4666.3
+Eþik kuralý                           5072.6  5139.1  5048.2  5135.8
+EDF zamanlayýcý                       4911.9  4784.5  4812.5  4848.4
+EDF + saat bataryasý                  4633.6  4651.6  4664.8  4662.8
+MPC (MILP)                            4590.2  4600.5  4565.5  4620.7
+Ajan q_learning - tek (5 tohum ort.)  4801.2  4801.7  4801.2  4787.9
+Ajan q_learning - topluluk            4813.4  4861.4  4774.6  4823.3
+Ajan sarsa - tek (5 tohum ort.)       4764.6  4776.3  4764.3  4753.7
+Ajan sarsa - topluluk                 4674.4  4692.9  4672.3  4682.0
+toplam sure 306 sn

@@ -1,0 +1,211 @@
+{
+ "ortalama_test_toplam": {
+  "Kontrolsüz (kalkansız)": 4975.4,
+  "Saat programı (mekanik kural, kalkansız)": 4817.4,
+  "Kontrolsüz + kalkanlar": 4775.9,
+  "Eşik kuralı (fiyat eşiği)": 4698.9,
+  "EDF zamanlayıcı (fiyat eşikli batarya)": 4659.8,
+  "Saat programı + kalkanlar": 4591.9,
+  "EDF + saat bataryası (en güçlü kural)": 4584.0,
+  "Ajan: Q-Learning tek (5 tohum ort.)": 4655.8,
+  "Ajan: Q-Learning topluluk": 4630.8,
+  "Ajan: SARSA tek (5 tohum ort.)": 4629.2,
+  "Ajan: SARSA topluluk": 4636.1,
+  "MPC (MILP)": 4494.4,
+  "Üst sınır (LP)": 4331.7
+ },
+ "akis_bazinda": {
+  "Kontrolsüz (kalkansız)": [
+   4948.0,
+   4928.9,
+   5004.9,
+   5019.8
+  ],
+  "Saat programı (mekanik kural, kalkansız)": [
+   4789.1,
+   4776.7,
+   4844.0,
+   4859.9
+  ],
+  "Kontrolsüz + kalkanlar": [
+   4725.7,
+   4761.1,
+   4801.8,
+   4815.2
+  ],
+  "Eşik kuralı (fiyat eşiği)": [
+   4659.8,
+   4696.8,
+   4676.9,
+   4762.1
+  ],
+  "EDF zamanlayıcı (fiyat eşikli batarya)": [
+   4636.3,
+   4641.3,
+   4644.3,
+   4717.4
+  ],
+  "Saat programı + kalkanlar": [
+   4552.0,
+   4570.9,
+   4588.2,
+   4656.6
+  ],
+  "EDF + saat bataryası (en güçlü kural)": [
+   4547.2,
+   4557.2,
+   4583.6,
+   4648.2
+  ],
+  "Ajan: Q-Learning tek (5 tohum ort.)": [
+   4621.5,
+   4623.8,
+   4675.2,
+   4702.8
+  ],
+  "Ajan: Q-Learning topluluk": [
+   4593.9,
+   4593.2,
+   4635.7,
+   4700.3
+  ],
+  "Ajan: SARSA tek (5 tohum ort.)": [
+   4596.9,
+   4588.0,
+   4649.9,
+   4681.9
+  ],
+  "Ajan: SARSA topluluk": [
+   4608.3,
+   4587.9,
+   4658.4,
+   4689.8
+  ],
+  "MPC (MILP)": [
+   4470.3,
+   4465.6,
+   4482.6,
+   4559.1
+  ],
+  "Üst sınır (LP)": [
+   4323.8,
+   4302.5,
+   4322.0,
+   4378.4
+  ]
+ },
+ "alinabilir_kazanc_tl": 643.7,
+ "alinabilir_kazanc_payi": {
+  "Kontrolsüz (kalkansız)": 0.0,
+  "Saat programı (mekanik kural, kalkansız)": 0.245,
+  "Kontrolsüz + kalkanlar": 0.31,
+  "Eşik kuralı (fiyat eşiği)": 0.43,
+  "EDF zamanlayıcı (fiyat eşikli batarya)": 0.49,
+  "Saat programı + kalkanlar": 0.596,
+  "EDF + saat bataryası (en güçlü kural)": 0.608,
+  "Ajan: Q-Learning tek (5 tohum ort.)": 0.496,
+  "Ajan: Q-Learning topluluk": 0.535,
+  "Ajan: SARSA tek (5 tohum ort.)": 0.538,
+  "Ajan: SARSA topluluk": 0.527,
+  "MPC (MILP)": 0.747,
+  "Üst sınır (LP)": 1.0
+ },
+ "galibiyet": {
+  "Ajan: Q-Learning topluluk": {
+   "edf_zamanlayici_gecilen": 4,
+   "en_guclu_kural_gecilen": 0
+  },
+  "Ajan: SARSA tek (5 tohum ort.)": {
+   "edf_zamanlayici_gecilen": 3,
+   "en_guclu_kural_gecilen": 0
+  },
+  "Ajan: Q-Learning tek (5 tohum ort.)": {
+   "edf_zamanlayici_gecilen": 3,
+   "en_guclu_kural_gecilen": 0
+  },
+  "Ajan: SARSA topluluk": {
+   "edf_zamanlayici_gecilen": 3,
+   "en_guclu_kural_gecilen": 0
+  }
+ },
+ "ajan_q_topluluk_std_tek": 30.8,
+ "ajan_sarsa_std_tek": 21.2,
+ "bilgi": {
+  "seviye1_kural": 4617.7,
+  "seviye1_mpc": 4468.8,
+  "seviye1_ajan_temkinli_tek": 4665.9,
+  "seviye1_ajan_duz_tek": 4667.5,
+  "seviye2_zayif_mpc": 4467.7,
+  "seviye2_zayif_ajan_temkinli_tek": 4666.9,
+  "seviye2_iyi_mpc": 4463.8,
+  "seviye2_iyi_ajan_temkinli_tek": 4670.7
+ },
+ "hucre_q_batarya": [
+  108,
+  5
+ ],
+ "hucre_q_yuk": [
+  648,
+  12
+ ],
+ "dolu_hucre_batarya": 1.0,
+ "dolu_hucre_yuk": 0.57,
+ "duyarlilik": {
+  "ceza düşük (EV 5, gecikme 75)": {
+   "Kontrolsüz (kalkansız)": 4970.5,
+   "Kontrolsüz + kalkanlar": 4781.0,
+   "EDF (yeniden ayarlı)": 4670.1,
+   "MPC": 4513.3,
+   "Blok ajanı (düz)": 4699.6,
+   "Blok ajanı (temkinli)": 4694.4
+  },
+  "ceza yüksek (EV 20, gecikme 300)": {
+   "Kontrolsüz (kalkansız)": 4970.5,
+   "Kontrolsüz + kalkanlar": 4781.0,
+   "EDF (yeniden ayarlı)": 4670.1,
+   "MPC": 4508.1,
+   "Blok ajanı (düz)": 4699.6,
+   "Blok ajanı (temkinli)": 4694.4
+  },
+  "EV seyrek (x0,5)": {
+   "Kontrolsüz (kalkansız)": 4834.1,
+   "Kontrolsüz + kalkanlar": 4623.9,
+   "EDF (yeniden ayarlı)": 4503.3,
+   "MPC": 4370.2,
+   "Blok ajanı (düz)": 4530.0,
+   "Blok ajanı (temkinli)": 4521.6
+  },
+  "EV yoğun (x1,5)": {
+   "Kontrolsüz (kalkansız)": 5052.2,
+   "Kontrolsüz + kalkanlar": 4848.9,
+   "EDF (yeniden ayarlı)": 4719.0,
+   "MPC": 4568.8,
+   "Blok ajanı (düz)": 4739.0,
+   "Blok ajanı (temkinli)": 4741.5
+  },
+  "fiyat oynaklığı düşük": {
+   "Kontrolsüz (kalkansız)": 4910.3,
+   "Kontrolsüz + kalkanlar": 4715.0,
+   "EDF (yeniden ayarlı)": 4611.6,
+   "MPC": 4481.1,
+   "Blok ajanı (düz)": 4605.0,
+   "Blok ajanı (temkinli)": 4594.5
+  },
+  "fiyat oynaklığı yüksek": {
+   "Kontrolsüz (kalkansız)": 5021.2,
+   "Kontrolsüz + kalkanlar": 4828.8,
+   "EDF (yeniden ayarlı)": 4722.3,
+   "MPC": 4546.5,
+   "Blok ajanı (düz)": 4748.7,
+   "Blok ajanı (temkinli)": 4735.8
+  },
+  "ana dünya (referans)": {
+   "Kontrolsüz (kalkansız)": 4970.5,
+   "Kontrolsüz + kalkanlar": 4781.0,
+   "EDF (yeniden ayarlı)": 4670.1,
+   "MPC": 4500.7,
+   "Blok ajanı (düz)": 4699.6,
+   "Blok ajanı (temkinli)": 4694.4
+  }
+ }
+}

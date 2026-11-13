@@ -1,0 +1,8 @@
+saat_blogu,fiyat,batarya_doluluk,bekle,yarım şarj,tam şarj,yarım deşarj,tam deşarj,secilen,ziyaret
+00-04,normal,yüksek,-209.0,-213.9,-210.7,-311.8,-605.9,bekle,31212
+04-08,ucuz,orta,-528.7,-490.5,-476.5,-602.3,-641.8,tam şarj,10072
+12-16,ucuz,orta,-1323.5,-1235.0,-1236.0,-1357.8,-1449.0,yarım şarj,6233
+16-20,ucuz,yüksek,-497.2,-505.2,-499.7,-533.8,-659.9,bekle,66992
+16-20,normal,orta,-1206.0,-1130.1,-1126.6,-1012.7,-1071.9,yarım deşarj,5334
+16-20,pahalı,yüksek,-742.2,-700.4,-801.3,-501.6,-630.3,yarım deşarj,54204
+20-24,pahalı,orta,-667.6,-780.6,-923.1,-614.9,-618.2,yarım deşarj,41052

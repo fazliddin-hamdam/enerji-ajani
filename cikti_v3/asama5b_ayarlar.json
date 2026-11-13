@@ -1,0 +1,22 @@
+{
+ "kural": {
+  "esik": 1.8,
+  "marj": 6.0,
+  "tavan_kw": 200.0,
+  "sarj_bas": 3,
+  "sarj_bit": 6,
+  "desarj_bas": 16,
+  "desarj_bit": 22,
+  "sarj_idx": 0,
+  "desarj_idx": 3
+ },
+ "kenarda": [
+  "esik",
+  "marj",
+  "sarj_bas",
+  "sarj_bit",
+  "sarj_idx",
+  "desarj_idx"
+ ],
+ "dogrulama_toplam": 4444.50365390734
+}

@@ -1,0 +1,59 @@
+{
+  "gun_egitim": 50000,
+  "varyantlar": {
+    "düz": {
+      "min_ziyaret": 5,
+      "marj_tl": 0.0
+    },
+    "temkinli": {
+      "min_ziyaret": 30,
+      "marj_tl": 40.0
+    }
+  },
+  "edf_toplam": {
+    "3000": 4638.473311676121,
+    "3001": 4637.457612562901,
+    "3002": 4642.72415081935,
+    "3003": 4719.471512901777
+  },
+  "mpc_toplam": {
+    "3000": 4470.294803706031,
+    "3001": 4465.573852449348,
+    "3002": 4482.555452634503,
+    "3003": 4559.1219278565295
+  },
+  "kazanim": {
+    "Blok ajanı q_learning (düz) - tek ajan (5 tohum ort.)": {
+      "edf_gecilen_akis": 0,
+      "mpc_gecilen_akis": 0
+    },
+    "Blok ajanı q_learning (düz) - topluluk": {
+      "edf_gecilen_akis": 1,
+      "mpc_gecilen_akis": 0
+    },
+    "Blok ajanı q_learning (temkinli) - tek ajan (5 tohum ort.)": {
+      "edf_gecilen_akis": 1,
+      "mpc_gecilen_akis": 0
+    },
+    "Blok ajanı q_learning (temkinli) - topluluk": {
+      "edf_gecilen_akis": 1,
+      "mpc_gecilen_akis": 0
+    },
+    "Blok ajanı sarsa (düz) - tek ajan (5 tohum ort.)": {
+      "edf_gecilen_akis": 0,
+      "mpc_gecilen_akis": 0
+    },
+    "Blok ajanı sarsa (düz) - topluluk": {
+      "edf_gecilen_akis": 0,
+      "mpc_gecilen_akis": 0
+    },
+    "Blok ajanı sarsa (temkinli) - tek ajan (5 tohum ort.)": {
+      "edf_gecilen_akis": 1,
+      "mpc_gecilen_akis": 0
+    },
+    "Blok ajanı sarsa (temkinli) - topluluk": {
+      "edf_gecilen_akis": 0,
+      "mpc_gecilen_akis": 0
+    }
+  }
+}

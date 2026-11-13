@@ -1,0 +1,17 @@
+[kural ayari 20 sn] {'esik': 2.6, 'marj': 6.0, 'tavan_kw': 200.0, 'sarj_bas': 2, 'sarj_bit': 5, 'desarj_bas': 16, 'desarj_bit': 22, 'sarj_idx': 0, 'desarj_idx': 3} | kenarda: ['esik', 'marj', 'tavan_kw', 'sarj_bas', 'sarj_bit', 'desarj_bas', 'desarj_bit', 'sarj_idx', 'desarj_idx'] | dogrulama 4454.1
+[egitim bitti 172 sn]
+                                                          toplam  fatura  demant  yipranma  ev_hedef_orani  makine_gecikme_saat  tepe_kw
+yontem                                                                                                                                  
+EDF + saat bataryasý (ayarlý kural)                       4585.9  4020.6   455.8     109.5             1.0                  0.0    136.7
+Faktörlü blok ajaný q_learning - tek ajan (5 tohum ort.)  4655.8  4101.5   480.8      73.6             1.0                  0.0    144.2
+Faktörlü blok ajaný q_learning - topluluk                 4630.8  4080.9   468.5      81.3             1.0                  0.0    140.6
+Faktörlü blok ajaný sarsa - tek ajan (5 tohum ort.)       4629.2  4069.7   466.9      92.6             1.0                  0.0    140.1
+Faktörlü blok ajaný sarsa - topluluk                      4636.1  4081.3   471.8      83.0             1.0                  0.0    141.5
+akis                                                        3000    3001    3002    3003
+yontem                                                                                  
+EDF + saat bataryasý (ayarlý kural)                       4549.9  4563.2  4581.3  4649.3
+Faktörlü blok ajaný q_learning - tek ajan (5 tohum ort.)  4621.5  4623.8  4675.2  4702.8
+Faktörlü blok ajaný q_learning - topluluk                 4593.9  4593.2  4635.7  4700.3
+Faktörlü blok ajaný sarsa - tek ajan (5 tohum ort.)       4596.9  4588.0  4649.9  4681.9
+Faktörlü blok ajaný sarsa - topluluk                      4608.3  4587.9  4658.4  4689.8
+toplam sure 175 sn

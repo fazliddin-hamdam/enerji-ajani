@@ -1,0 +1,18 @@
+{
+ "kalkansiz": {
+  "sarj_bas": 1,
+  "sarj_bit": 6,
+  "desarj_bas": 17,
+  "desarj_bit": 22,
+  "sarj_idx": 1,
+  "desarj_idx": 3
+ },
+ "kalkanli": {
+  "sarj_bas": 2,
+  "sarj_bit": 5,
+  "desarj_bas": 16,
+  "desarj_bit": 22,
+  "sarj_idx": 0,
+  "desarj_idx": 3
+ }
+}

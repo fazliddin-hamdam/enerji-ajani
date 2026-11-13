@@ -1,0 +1,40 @@
+{
+  "en_iyi": {
+    "edf0": {
+      "esik": 3.4,
+      "marj": 6.0,
+      "tavan_kw": 200.0,
+      "ucuz": 2.0,
+      "pahali": 3.5
+    },
+    "esik0": {
+      "ucuz": 2.2,
+      "pahali": 4.0,
+      "sarj_idx": 1,
+      "desarj_idx": 3
+    },
+    "edf1": {
+      "q": 0.7,
+      "tavan_kw": 200.0,
+      "ucuz_q": 0.25,
+      "pahali_q": 0.8,
+      "marj": 5.0
+    }
+  },
+  "kenarda": {
+    "edf0": [
+      "tavan_kw"
+    ],
+    "esik0": [
+      "sarj_idx",
+      "desarj_idx"
+    ],
+    "edf1": [
+      "tavan_kw",
+      "ucuz_q",
+      "pahali_q",
+      "marj"
+    ]
+  },
+  "varis_std": 0.3
+}

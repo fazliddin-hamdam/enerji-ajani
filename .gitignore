@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Araç ve editör dosyaları
+.claude/
+.vscode/
+.idea/
+
+# Gizli bilgiler (projede yok; yanlışlıkla eklenmesin diye)
+.env
+.env.*
+*.pem
+*.key
+
+# Üretilen dosyalar
+sunum/onizleme.html
+
+# Repoya konmayan çalışma/yedek dosyaları (diskte duruyor)
+PLAN.md
+referans_v2/
+sunum_ayrintili/

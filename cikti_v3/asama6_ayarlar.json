@@ -1,0 +1,34 @@
+{
+ "edf0": {
+  "esik": 3.4,
+  "marj": 8.0,
+  "tavan_kw": 175.0,
+  "ucuz": 2.0,
+  "pahali": 3.5
+ },
+ "esik0": {
+  "ucuz": 2.6,
+  "pahali": 4.5,
+  "sarj_idx": 1,
+  "desarj_idx": 4
+ },
+ "edfsb": {
+  "esik": 2.6,
+  "marj": 8.0,
+  "tavan_kw": 175.0,
+  "sarj_bas": 2,
+  "sarj_bit": 6,
+  "desarj_bas": 17,
+  "desarj_bit": 21,
+  "sarj_idx": 0,
+  "desarj_idx": 4
+ },
+ "saat": {
+  "sarj_bas": 2,
+  "sarj_bit": 6,
+  "desarj_bas": 17,
+  "desarj_bit": 21,
+  "sarj_idx": 0,
+  "desarj_idx": 4
+ }
+}

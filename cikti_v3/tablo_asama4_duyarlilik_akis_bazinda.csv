@@ -1,0 +1,85 @@
+varyant,yontem,akis,toplam,ev_hedef_orani,makine_gecikme_saat
+"ceza düşük (EV 5, gecikme 75)",Kontrolsüz (kalkansız),3000,5034.973190973027,1.0,0.0
+"ceza düşük (EV 5, gecikme 75)",Kontrolsüz + kalkanlar,3000,4837.000271816686,1.0,0.0
+"ceza düşük (EV 5, gecikme 75)",EDF (yeniden ayarlı),3000,4727.885708700423,1.0,0.0
+"ceza düşük (EV 5, gecikme 75)",MPC,3000,4575.29391382288,1.0,0.0
+"ceza düşük (EV 5, gecikme 75)",Blok ajanı (düz),3000,4762.157335181225,1.0,0.0
+"ceza düşük (EV 5, gecikme 75)",Blok ajanı (temkinli),3000,4756.523783815011,1.0,0.0
+"ceza düşük (EV 5, gecikme 75)",Kontrolsüz (kalkansız),3001,4905.993907751571,1.0,0.0
+"ceza düşük (EV 5, gecikme 75)",Kontrolsüz + kalkanlar,3001,4724.988734291345,1.0,0.0
+"ceza düşük (EV 5, gecikme 75)",EDF (yeniden ayarlı),3001,4612.232361106392,1.0,0.0
+"ceza düşük (EV 5, gecikme 75)",MPC,3001,4451.227178542354,1.0,0.0
+"ceza düşük (EV 5, gecikme 75)",Blok ajanı (düz),3001,4637.0382723181165,1.0,0.0
+"ceza düşük (EV 5, gecikme 75)",Blok ajanı (temkinli),3001,4632.292519961881,1.0,0.0
+"ceza yüksek (EV 20, gecikme 300)",Kontrolsüz (kalkansız),3000,5034.973190973027,1.0,0.0
+"ceza yüksek (EV 20, gecikme 300)",Kontrolsüz + kalkanlar,3000,4837.000271816686,1.0,0.0
+"ceza yüksek (EV 20, gecikme 300)",EDF (yeniden ayarlı),3000,4727.885708700423,1.0,0.0
+"ceza yüksek (EV 20, gecikme 300)",MPC,3000,4575.301015164714,1.0,0.0
+"ceza yüksek (EV 20, gecikme 300)",Blok ajanı (düz),3000,4762.157335181225,1.0,0.0
+"ceza yüksek (EV 20, gecikme 300)",Blok ajanı (temkinli),3000,4756.523783815011,1.0,0.0
+"ceza yüksek (EV 20, gecikme 300)",Kontrolsüz (kalkansız),3001,4905.993907751571,1.0,0.0
+"ceza yüksek (EV 20, gecikme 300)",Kontrolsüz + kalkanlar,3001,4724.988734291345,1.0,0.0
+"ceza yüksek (EV 20, gecikme 300)",EDF (yeniden ayarlı),3001,4612.232361106392,1.0,0.0
+"ceza yüksek (EV 20, gecikme 300)",MPC,3001,4440.802110789839,1.0,0.0
+"ceza yüksek (EV 20, gecikme 300)",Blok ajanı (düz),3001,4637.0382723181165,1.0,0.0
+"ceza yüksek (EV 20, gecikme 300)",Blok ajanı (temkinli),3001,4632.292519961881,1.0,0.0
+"EV seyrek (x0,5)",Kontrolsüz (kalkansız),3000,4923.733027892115,1.0,0.0
+"EV seyrek (x0,5)",Kontrolsüz + kalkanlar,3000,4686.233596847717,1.0,0.0
+"EV seyrek (x0,5)",EDF (yeniden ayarlı),3000,4560.759056460606,1.0,0.0
+"EV seyrek (x0,5)",MPC,3000,4439.695088887812,1.0,0.0
+"EV seyrek (x0,5)",Blok ajanı (düz),3000,4594.458003418414,1.0,0.0
+"EV seyrek (x0,5)",Blok ajanı (temkinli),3000,4586.3366293263,1.0,0.0
+"EV seyrek (x0,5)",Kontrolsüz (kalkansız),3001,4744.493320357713,1.0,0.0
+"EV seyrek (x0,5)",Kontrolsüz + kalkanlar,3001,4561.621560834766,1.0,0.0
+"EV seyrek (x0,5)",EDF (yeniden ayarlı),3001,4445.802881200372,1.0,0.0
+"EV seyrek (x0,5)",MPC,3001,4300.7236788229075,1.0,0.0
+"EV seyrek (x0,5)",Blok ajanı (düz),3001,4465.506111656075,1.0,0.0
+"EV seyrek (x0,5)",Blok ajanı (temkinli),3001,4456.916363081341,1.0,0.0
+"EV yoğun (x1,5)",Kontrolsüz (kalkansız),3000,5118.617533867032,1.0,0.0
+"EV yoğun (x1,5)",Kontrolsüz + kalkanlar,3000,4919.411152692617,1.0,0.0
+"EV yoğun (x1,5)",EDF (yeniden ayarlı),3000,4781.229118378,1.0,0.0
+"EV yoğun (x1,5)",MPC,3000,4623.0807296479015,1.0,0.0
+"EV yoğun (x1,5)",Blok ajanı (düz),3000,4801.591193598295,1.0,0.0
+"EV yoğun (x1,5)",Blok ajanı (temkinli),3000,4803.910143995762,1.0,0.0
+"EV yoğun (x1,5)",Kontrolsüz (kalkansız),3001,4985.7242783351585,1.0,0.0
+"EV yoğun (x1,5)",Kontrolsüz + kalkanlar,3001,4778.305932522764,1.0,0.0
+"EV yoğun (x1,5)",EDF (yeniden ayarlı),3001,4656.774410297142,1.0,0.0
+"EV yoğun (x1,5)",MPC,3001,4514.433200022232,1.0,0.0
+"EV yoğun (x1,5)",Blok ajanı (düz),3001,4676.326267668487,1.0,0.0
+"EV yoğun (x1,5)",Blok ajanı (temkinli),3001,4679.160496511257,1.0,0.0
+fiyat oynaklığı düşük,Kontrolsüz (kalkansız),3000,4974.523557666332,1.0,0.0
+fiyat oynaklığı düşük,Kontrolsüz + kalkanlar,3000,4772.478079916708,1.0,0.0
+fiyat oynaklığı düşük,EDF (yeniden ayarlı),3000,4640.34362981747,1.0,0.0
+fiyat oynaklığı düşük,MPC,3000,4532.967696947323,1.0,0.0
+fiyat oynaklığı düşük,Blok ajanı (düz),3000,4646.26402188689,1.0,0.0
+fiyat oynaklığı düşük,Blok ajanı (temkinli),3000,4642.423279278387,1.0,0.0
+fiyat oynaklığı düşük,Kontrolsüz (kalkansız),3001,4846.037018083246,1.0,0.0
+fiyat oynaklığı düşük,Kontrolsüz + kalkanlar,3001,4657.470182281032,1.0,0.0
+fiyat oynaklığı düşük,EDF (yeniden ayarlı),3001,4582.812984686996,1.0,0.0
+fiyat oynaklığı düşük,MPC,3001,4429.322393824224,1.0,0.0
+fiyat oynaklığı düşük,Blok ajanı (düz),3001,4563.811314780487,1.0,0.0
+fiyat oynaklığı düşük,Blok ajanı (temkinli),3001,4546.55959521077,1.0,0.0
+fiyat oynaklığı yüksek,Kontrolsüz (kalkansız),3000,5113.413037993071,1.0,0.0
+fiyat oynaklığı yüksek,Kontrolsüz + kalkanlar,3000,4911.660307197508,1.0,0.0
+fiyat oynaklığı yüksek,EDF (yeniden ayarlı),3000,4800.630429903144,1.0,0.0
+fiyat oynaklığı yüksek,MPC,3000,4632.181872156426,1.0,0.0
+fiyat oynaklığı yüksek,Blok ajanı (düz),3000,4819.700975055953,1.0,0.0
+fiyat oynaklığı yüksek,Blok ajanı (temkinli),3000,4808.0686495362,1.0,0.0
+fiyat oynaklığı yüksek,Kontrolsüz (kalkansız),3001,4928.919509116679,1.0,0.0
+fiyat oynaklığı yüksek,Kontrolsüz + kalkanlar,3001,4745.964357813868,1.0,0.0
+fiyat oynaklığı yüksek,EDF (yeniden ayarlı),3001,4643.898497962594,1.0,0.0
+fiyat oynaklığı yüksek,MPC,3001,4460.8276309086195,1.0,0.0
+fiyat oynaklığı yüksek,Blok ajanı (düz),3001,4677.676854403744,1.0,0.0
+fiyat oynaklığı yüksek,Blok ajanı (temkinli),3001,4663.59311578246,1.0,0.0
+ana dünya (referans),Kontrolsüz (kalkansız),3000,5034.973190973027,1.0,0.0
+ana dünya (referans),Kontrolsüz + kalkanlar,3000,4837.000271816686,1.0,0.0
+ana dünya (referans),EDF (yeniden ayarlı),3000,4727.885708700423,1.0,0.0
+ana dünya (referans),MPC,3000,4560.869616852473,1.0,0.0
+ana dünya (referans),Blok ajanı (düz),3000,4762.157335181225,1.0,0.0
+ana dünya (referans),Blok ajanı (temkinli),3000,4756.523783815011,1.0,0.0
+ana dünya (referans),Kontrolsüz (kalkansız),3001,4905.993907751571,1.0,0.0
+ana dünya (referans),Kontrolsüz + kalkanlar,3001,4724.988734291345,1.0,0.0
+ana dünya (referans),EDF (yeniden ayarlı),3001,4612.232361106392,1.0,0.0
+ana dünya (referans),MPC,3001,4440.564745357967,1.0,0.0
+ana dünya (referans),Blok ajanı (düz),3001,4637.0382723181165,1.0,0.0
+ana dünya (referans),Blok ajanı (temkinli),3001,4632.292519961881,1.0,0.0

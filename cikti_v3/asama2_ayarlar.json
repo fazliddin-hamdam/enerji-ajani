@@ -1,0 +1,29 @@
+{
+  "esik": {
+    "ucuz": 2.2,
+    "pahali": 4.0,
+    "sarj_idx": 1,
+    "desarj_idx": 3
+  },
+  "edf": {
+    "esik": 3.4,
+    "marj": 4.0,
+    "tavan_kw": 175.0,
+    "ucuz": 2.0,
+    "pahali": 3.5
+  },
+  "mpc_terminal_deger": 3.0,
+  "mpc_cozum_hatalari": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "test_akislari": [
+    3000,
+    3001,
+    3002,
+    3003
+  ],
+  "gun": 90
+}

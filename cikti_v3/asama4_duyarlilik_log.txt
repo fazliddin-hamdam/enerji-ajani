@@ -1,0 +1,10 @@
+yontem                            Kontrolsüz (kalkansýz)  Kontrolsüz + kalkanlar  EDF (yeniden ayarlý)     MPC  Blok ajaný (düz)  Blok ajaný (temkinli)
+varyant                                                                                                                                                
+ceza düþük (EV 5, gecikme 75)                     4970.5                  4781.0                4670.1  4513.3            4699.6                 4694.4
+ceza yüksek (EV 20, gecikme 300)                  4970.5                  4781.0                4670.1  4508.1            4699.6                 4694.4
+EV seyrek (x0,5)                                  4834.1                  4623.9                4503.3  4370.2            4530.0                 4521.6
+EV yoðun (x1,5)                                   5052.2                  4848.9                4719.0  4568.8            4739.0                 4741.5
+fiyat oynaklýðý düþük                             4910.3                  4715.0                4611.6  4481.1            4605.0                 4594.5
+fiyat oynaklýðý yüksek                            5021.2                  4828.8                4722.3  4546.5            4748.7                 4735.8
+ana dünya (referans)                              4970.5                  4781.0                4670.1  4500.7            4699.6                 4694.4
+toplam sure 646 sn

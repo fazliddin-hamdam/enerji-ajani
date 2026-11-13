@@ -1,0 +1,8 @@
+{
+  "edf_bilgi_ayari": {
+    "q": 0.7,
+    "tavan_kw": 175.0,
+    "ucuz_q": 0.15,
+    "pahali_q": 0.85
+  }
+}

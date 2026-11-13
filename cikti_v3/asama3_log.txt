@@ -1,0 +1,21 @@
+[egitim bitti 252 sn]
+                                                            toplam  fatura  demant  yipranma  ev_hedef_orani  makine_gecikme_saat  tepe_kw
+yontem                                                                                                                                    
+Blok ajaný q_learning (düz) - tek ajan (5 tohum ort.)       4675.5  4103.2   508.3      64.0             1.0                  0.0    152.5
+Blok ajaný q_learning (düz) - topluluk                      4674.6  4098.0   512.4      64.2             1.0                  0.0    153.7
+Blok ajaný q_learning (temkinli) - tek ajan (5 tohum ort.)  4667.6  4096.7   506.9      64.0             1.0                  0.0    152.1
+Blok ajaný q_learning (temkinli) - topluluk                 4677.4  4100.9   512.4      64.2             1.0                  0.0    153.7
+Blok ajaný sarsa (düz) - tek ajan (5 tohum ort.)            4673.2  4102.8   506.6      63.8             1.0                  0.0    152.0
+Blok ajaný sarsa (düz) - topluluk                           4673.7  4097.9   511.9      63.8             1.0                  0.0    153.6
+Blok ajaný sarsa (temkinli) - tek ajan (5 tohum ort.)       4669.7  4098.6   507.2      63.9             1.0                  0.0    152.2
+Blok ajaný sarsa (temkinli) - topluluk                      4672.1  4096.3   511.9      63.8             1.0                  0.0    153.6
+EDF (Aþama 2) akýþ bazýnda: {3000: 4638.5, 3001: 4637.5, 3002: 4642.7, 3003: 4719.5}
+  Blok ajaný q_learning (düz) - tek ajan (5 tohum ort.): EDF'yi geçtiði akýþ 0/4, MPC'yi geçtiði 0/4
+  Blok ajaný q_learning (düz) - topluluk: EDF'yi geçtiði akýþ 1/4, MPC'yi geçtiði 0/4
+  Blok ajaný q_learning (temkinli) - tek ajan (5 tohum ort.): EDF'yi geçtiði akýþ 1/4, MPC'yi geçtiði 0/4
+  Blok ajaný q_learning (temkinli) - topluluk: EDF'yi geçtiði akýþ 1/4, MPC'yi geçtiði 0/4
+  Blok ajaný sarsa (düz) - tek ajan (5 tohum ort.): EDF'yi geçtiði akýþ 0/4, MPC'yi geçtiði 0/4
+  Blok ajaný sarsa (düz) - topluluk: EDF'yi geçtiði akýþ 0/4, MPC'yi geçtiði 0/4
+  Blok ajaný sarsa (temkinli) - tek ajan (5 tohum ort.): EDF'yi geçtiði akýþ 1/4, MPC'yi geçtiði 0/4
+  Blok ajaný sarsa (temkinli) - topluluk: EDF'yi geçtiði akýþ 0/4, MPC'yi geçtiði 0/4
+toplam süre 258 sn

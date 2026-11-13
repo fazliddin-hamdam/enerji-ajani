@@ -1,0 +1,11 @@
+yontem                       Kontrolsüz  EDF zamanlayýcý (yeniden ayarlý)  EDF + saat bataryasý (yeniden ayarlý)  Ajan Q-Learning (yeniden eðitilmiþ, 3 tohum ort.)
+ceza                                                                                                                                                               
+düþük (EV 5, gecikme 75)         4842.3                            4688.9                                 4607.4                                             4814.6
+orta (EV 10, gecikme 150)        5023.1                            4793.6                                 4647.5                                             4810.7
+yüksek (EV 20, gecikme 300)      5384.6                            5010.5                                 4727.8                                             4856.8
+yontem                       Kontrolsüz  EDF zamanlayýcý (yeniden ayarlý)  EDF + saat bataryasý (yeniden ayarlý)  Ajan Q-Learning (yeniden eðitilmiþ, 3 tohum ort.)
+ceza                                                                                                                                                               
+düþük (EV 5, gecikme 75)          0.889                             0.907                                   0.92                                              0.881
+orta (EV 10, gecikme 150)         0.889                             0.907                                   0.92                                              0.902
+yüksek (EV 20, gecikme 300)       0.889                             0.907                                   0.92                                              0.901
+toplam sure 188 sn
