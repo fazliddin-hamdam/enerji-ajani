@@ -1,0 +1,16 @@
+<section id="ayarlar" style="gap:28px">
+<p class="kicker">2 · Ajan nasıl çalışıyor?</p>
+<h2>Eğitim ayarları: kaç epoch, kaç adım?</h2>
+<table style="font-size:28px">
+<tr><th style="width:34%">Ayar</th><th style="width:66%">Değer</th></tr>
+<tr><td>Epoch (bölüm) sayısı</td><td>50.000 sanal gün (1 bölüm = 1 gün)</td></tr>
+<tr><td>Ajan sayısı</td><td>5 ayrı ajan (farklı rastgele tohum): toplam 250.000 gün</td></tr>
+<tr><td>Adım ve karar</td><td>Ajan başına 1,2 milyon saatlik adım, 300.000 karar</td></tr>
+<tr><td>Keşif (ε)</td><td>%100 rastgele başlar, ilk 25.000 günde %5'e iner, sonra %5</td></tr>
+<tr><td>Öğrenme hızı (α)</td><td>0,3'ten başlar, hücre denendikçe azalır (en az 0,01)</td></tr>
+<tr><td>Gelecek ağırlığı (γ)</td><td>0,9 (4 saatlik blok başına)</td></tr>
+<tr><td>Süre ve donanım</td><td>Ajan başına yaklaşık 1,5 dakika, sıradan bilgisayar, yalnız işlemci</td></tr>
+</table>
+<p class="small">Tablo yöntemlerinde "epoch" yerine "bölüm" (episode) denir: ajan her gün baştan sona bir bölüm yaşar. Ajanlar bu günlerde eğitilir; test günlerini hiç görmez.</p>
+<aside>Kaç epoch sorusunun cevabı: tablo yöntemlerinde epoch yerine bölüm denir; bir bölüm bir sanal gün. Her ajan elli bin gün yaşadı, beş ajan var, toplam iki yüz elli bin gün. Ajan başına bir koma iki milyon saatlik adım ve üç yüz bin karar var. Keşif yüzde yüzle başlıyor, ilk yirmi beş bin günde yüzde beşe iniyor. Öğrenme hızı sıfır virgül üçten başlıyor ve bir hücre denendikçe azalıyor. Gelecek ağırlığı sıfır virgül dokuz. Bir ajanın eğitimi sıradan bir bilgisayarda yaklaşık bir buçuk dakika sürüyor.</aside>
+</section>

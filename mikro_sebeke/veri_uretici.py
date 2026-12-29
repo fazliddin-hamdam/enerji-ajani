@@ -53,6 +53,10 @@ class GunVerisi:
     isler: tuple = ()
     gunoncesi_fiyat: object = None     # (v3) (24,) gürültülü gün-öncesi fiyat tahmini
     gunoncesi_varis: object = None     # (v3) (24,) gürültülü saatlik araç varışı adedi tahmini
+    dis_sicaklik: object = None        # (v4) (24,) dış hava sıcaklığı (°C); soğuk depo için
+    ay_anahtari: object = None         # (v4) gerçek takvimde (yıl, ay); aylık tepe gruplaması için
+    tuketim_tahmini: object = None     # (v4) (24,) MPC için bina yükü tahmini (aynı türden önceki gün)
+    tarih: object = None               # (v4) gerçek takvim günü (datetime.date)
 
 
 def bagimsiz_akislar(tohum: int, adet: int) -> list[np.random.Generator]:

@@ -9,6 +9,8 @@ Bir ufuk (H saat) için şunu minimize eder:
 
 Kısıtlar: güç dengesi, batarya SoC dinamiği (verimli), EV enerji ihtiyacı (araç penceresinde, nokta
 gücüyle sınırlı), makine işleri (aynı anda tek iş, ikili çalışma), tepe >= her saatlik çekiş.
+(v4) ``depo`` verilirse soğuk depo da planlanır: sıcaklık dinamiği doğrusaldır (UA ve COP saat başına
+sabit), bant dışı sapma ``ceza_tl_c_saat`` ile cezalanır, kompresör gücü sürekli gevşetilmiştir.
 
 Yıpranma dışbükey (derinlik^1.5) olduğundan teğet doğrularla ALTTAN yaklaşılır (epigraf). Bu yüzden
 ``tam_sayi=False`` (makineler gevşetilmiş) çözüm gerçekten bir ALT maliyet sınırıdır.
@@ -49,7 +51,7 @@ class _Model:
 def planla(*, H, net_taban, fiyat, satis_fiyati, tepe0, soc0, bat, birim_demant,
            araclar=(), isler=(), makine_guc=(), bekleme_kw=0.0, ev_cfg=None,
            ev_ceza=10.0, gecikme_ceza=150.0, terminal_deger=0.0,
-           gecikmeye_izin=True, tam_sayi=True, zaman_siniri=10.0):
+           gecikmeye_izin=True, tam_sayi=True, zaman_siniri=10.0, depo=None):
     """Planı kurar ve çözer.
 
     Parametreler:
@@ -60,6 +62,8 @@ def planla(*, H, net_taban, fiyat, satis_fiyati, tepe0, soc0, bat, birim_demant,
         makine_guc: makine başına çalışma gücü (kW). bekleme_kw: boştaki çekiş (sabit, net_taban'a eklenir).
         gecikmeye_izin: True ise iş teslimden sonra da çalışabilir (gecikme cezasıyla); False ise
             iş yalnızca [hazir, teslim) penceresinde çalışır.
+        depo: (v4) None ya da dict(cfg=DepoCfg, t0=°C, ua=(H,), ortam=(H,), cop=(H,), terminal=TL/°C):
+            ``terminal`` ufuk sonunda hedefin üstünde kalan her °C için ceza (MPC'nin ufuk sonu değeri).
     Dönüş: dict(durum, hedef, ev_guc[arac][k], makine[makine][k], sarj[k], desarj[k], tepe) ya da
         çözülemezse ``durum != 0``.
     """
@@ -121,9 +125,30 @@ def planla(*, H, net_taban, fiyat, satis_fiyati, tepe0, soc0, bat, birim_demant,
         if len(vs) > 1:
             m.satir([(v, 1.0) for v in vs], -np.inf, 1.0)
 
+    dp, dT = [], []
+    if depo is not None:
+        dc = depo["cfg"]
+        for k in range(H):
+            dp.append(m.var(0.0, dc.p_max_kw, 0.0))
+            dT.append(m.var(-np.inf, np.inf, 0.0))
+            ust = m.var(0.0, np.inf, dc.ceza_tl_c_saat)
+            alt = m.var(0.0, np.inf, dc.ceza_tl_c_saat)
+            # T_k = T_{k-1} + (ua_k (ortam_k - T_{k-1}) - cop_k p_k) / C
+            a = depo["ua"][k] / dc.c_kwh_c
+            onceki = [] if k == 0 else [(dT[k - 1], -(1.0 - a))]
+            sabit = a * depo["ortam"][k] + ((1.0 - a) * depo["t0"] if k == 0 else 0.0)
+            m.satir([(dT[k], 1.0), (dp[k], depo["cop"][k] / dc.c_kwh_c)] + onceki, sabit, sabit)
+            m.satir([(dT[k], 1.0), (ust, -1.0)], -np.inf, dc.t_max)
+            m.satir([(dT[k], 1.0), (alt, 1.0)], dc.t_min, np.inf)
+        if depo.get("terminal", 0.0) > 0.0:
+            e = m.var(0.0, np.inf, depo["terminal"])
+            m.satir([(e, 1.0), (dT[-1], -1.0)], -dc.t_hedef, np.inf)
+
     for k in range(H):
-        # güç dengesi: g - s - c + d - EV - makine = net_taban + bekleme
+        # güç dengesi: g - s - c + d - EV - makine - depo = net_taban + bekleme
         terimler = [(g[k], 1.0), (s[k], -1.0), (c[k], -1.0), (d[k], 1.0)]
+        if dp:
+            terimler.append((dp[k], -1.0))
         terimler += [(v, -1.0) for v in ev_terim[k]]
         terimler += [(x, -(makine_guc[mi] - bekleme_kw)) for mi, x in mak_terim[k]]
         rhs = net_taban[k] + bekleme_kw * len(makine_guc)
@@ -146,4 +171,5 @@ def planla(*, H, net_taban, fiyat, satis_fiyati, tepe0, soc0, bat, birim_demant,
         "makine": [{k: float(sum(x[v] for v in vs)) for k, vs in mx.items()} for mx in mak_x],
         "sarj": [float(x[v]) for v in c], "desarj": [float(x[v]) for v in d],
         "tepe": float(x[tepe]), "soc": [float(x[v]) for v in soc],
+        "depo_kw": [float(x[v]) for v in dp], "depo_t": [float(x[v]) for v in dT],
     }

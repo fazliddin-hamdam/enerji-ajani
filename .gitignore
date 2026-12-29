@@ -23,3 +23,7 @@ sunum/onizleme.html
 PLAN.md
 referans_v2/
 sunum_ayrintili/
+sunum/yedek/
+
+# Ham veri (veri/hazirla.py indirir, ~200 MB)
+veri/ham/

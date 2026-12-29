@@ -1,0 +1,20 @@
+{
+ "saat": {
+  "sarj_bas": 0,
+  "sarj_bit": 0,
+  "desarj_bas": 0,
+  "desarj_bit": 0,
+  "sarj_idx": 1,
+  "desarj_idx": 3
+ },
+ "akilli": {
+  "q": 0.5,
+  "marj": 6.0,
+  "tavan_kw": 180.0,
+  "ucuz_q": 0.25,
+  "pahali_q": 1.01,
+  "tepe_orani": 0.95,
+  "rezerv_soc": 0.6,
+  "depo_ucuz_q": 0.25
+ }
+}

@@ -65,7 +65,7 @@ Ana karşılaştırma (4 akış × 90 gün, TL/gün; son sütun araç + gecikme 
 | Ajan SARSA, tek (5 tohum ort.) | 4.774,1 ± 15,2 | 144,6 | 0,5 |
 | Ajan SARSA, topluluk | 4.763,6 | 141,5 | 0,5 |
 
-- Ajan mekanik kuraldan **22-58 TL/gün (%0,5-1,2) ucuz** ve **4 akışın 4'ünde de önde** (dört ajan varyantı da). Hizmet bozulmadı (araç hedefi %100, geciken iş 0, ceza ~0,5 TL).
+- Ajan mekanik kuraldan **22-58 TL/gün (%0,5-1,2) ucuz** ve **4 akışın 4'ünde de önde** (dört ajan varyantı da). Hizmet bozulmadı (araçların %99,7'si hedefe doldu, geciken iş 0, ceza ~0,5 TL).
 - **Kazancın kaynağı tepe:** mekanik kural yalnızca bataryayı saate göre yönetir, yükleri hemen çalıştırır, tepe 214,5 kW kalır (tepe cezası 715 TL/gün). Ajan yükleri kaydırıp tepeyi ~141 kW'a (tepe cezası ~470 TL/gün) indiriyor; faturası daha yüksek (4.288 vs 4.009) ve bataryayı neredeyse hiç kullanmıyor (yıpranma 2-10 vs 94 TL).
 - **Sınır:** bu karşılaştırmada bilerek tek mekanik kural var. Daha akıllı el yapımı kural (EDF + saat bataryası) bu tamamen filtresiz dünyada **ölçülmedi**; tepe filtresi açıkken (Aşama 6) o kural ve saat programı ajandan iyiydi. Ajanın alt düzeyi (EDF zamanlayıcı + batarya modu menüsü) elle tasarlanmış bir yapıdır; "kalkansız" yalnızca ortam filtrelerinin kapalı olması demektir.
 - Yani: **filtre yokken ajan basit mekanik kuralı geçiyor; tepe filtresi açıkken geçmiyor.** İkisi birlikte okunmalı.

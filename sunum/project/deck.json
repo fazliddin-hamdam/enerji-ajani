@@ -16,28 +16,38 @@
     "kapak",
     "sorun",
     "kural",
+    "dunya",
     "ajan",
     "bakis",
+    "yapi",
     "odul",
     "defter",
     "egitim",
+    "ayarlar",
     "ilkdeneme",
+    "adil",
     "karsilastirma",
+    "isyonetimi",
     "durust",
-    "sonuc"
+    "sonuc",
+    "sss"
   ],
   "sections": {
     "s1": {
-      "description": "Sorun: değişen fiyat, zirve cezası ve iki aday.",
+      "description": "Sorun ve simülasyon: değişen fiyat, zirve cezası, iki aday.",
       "start": "kapak"
     },
     "s2": {
-      "description": "Ajan nasıl öğreniyor: ödül, ceza, defter ve eğitim.",
+      "description": "Ajan nasıl çalışıyor ve nasıl eğitildi: yapı, ödül, tablo, epoch ve ayarlar.",
       "start": "ajan"
     },
     "s3": {
-      "description": "Sonuç ve dürüst okuma.",
-      "start": "karsilastirma"
+      "description": "Karşılaştırma ve sonuç.",
+      "start": "adil"
+    },
+    "s4": {
+      "description": "Sık sorulan sorular.",
+      "start": "sss"
     }
   },
   "faces": {

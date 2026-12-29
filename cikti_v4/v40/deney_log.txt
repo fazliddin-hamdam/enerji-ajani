@@ -1,0 +1,70 @@
+[ayar 315 sn] {"saat": {"sarj_bas": 0, "sarj_bit": 0, "desarj_bas": 0, "desarj_bit": 0, "sarj_idx": 1, "desarj_idx": 3}, "akilli": {"q": 0.5, "marj": 6.0, "tavan_kw": 180.0, "ucuz_q": 0.25, "pahali_q": 1.01, "tepe_orani": 0.95, "rezerv_soc": 0.6, "depo_ucuz_q": 0.25}}
+[dqn tohum 2] gün 2500: doğrulama 7209.5 TL/gün, ε=0.84, 67 sn
+[dqn tohum 1] gün 2500: doğrulama 7203.5 TL/gün, ε=0.84, 67 sn
+[dqn tohum 0] gün 2500: doğrulama 7220.9 TL/gün, ε=0.84, 68 sn
+[dqn tohum 2] gün 5000: doğrulama 7192.0 TL/gün, ε=0.68, 141 sn
+[dqn tohum 1] gün 5000: doğrulama 7195.5 TL/gün, ε=0.68, 142 sn
+[dqn tohum 0] gün 5000: doğrulama 7203.9 TL/gün, ε=0.68, 144 sn
+[dqn tohum 2] gün 7500: doğrulama 7187.6 TL/gün, ε=0.53, 217 sn
+[dqn tohum 1] gün 7500: doğrulama 7201.8 TL/gün, ε=0.53, 219 sn
+[dqn tohum 0] gün 7500: doğrulama 7196.0 TL/gün, ε=0.53, 222 sn
+[dqn tohum 2] gün 10000: doğrulama 7182.9 TL/gün, ε=0.37, 293 sn
+[dqn tohum 1] gün 10000: doğrulama 7191.7 TL/gün, ε=0.37, 297 sn
+[dqn tohum 0] gün 10000: doğrulama 7201.1 TL/gün, ε=0.37, 300 sn
+[dqn tohum 2] gün 12500: doğrulama 7188.2 TL/gün, ε=0.21, 367 sn
+[dqn tohum 1] gün 12500: doğrulama 7199.3 TL/gün, ε=0.21, 373 sn
+[dqn tohum 0] gün 12500: doğrulama 7196.8 TL/gün, ε=0.21, 376 sn
+[dqn tohum 2] gün 15000: doğrulama 7186.2 TL/gün, ε=0.05, 442 sn
+[dqn tohum 1] gün 15000: doğrulama 7194.7 TL/gün, ε=0.05, 448 sn
+[dqn tohum 0] gün 15000: doğrulama 7192.9 TL/gün, ε=0.05, 452 sn
+[dqn tohum 2] gün 17500: doğrulama 7190.2 TL/gün, ε=0.05, 518 sn
+[dqn tohum 1] gün 17500: doğrulama 7198.8 TL/gün, ε=0.05, 523 sn
+[dqn tohum 0] gün 17500: doğrulama 7189.7 TL/gün, ε=0.05, 529 sn
+[dqn tohum 2] gün 20000: doğrulama 7199.9 TL/gün, ε=0.05, 592 sn
+[dqn tohum 1] gün 20000: doğrulama 7192.8 TL/gün, ε=0.05, 599 sn
+[dqn tohum 0] gün 20000: doğrulama 7188.2 TL/gün, ε=0.05, 605 sn
+[dqn tohum 2] gün 22500: doğrulama 7182.9 TL/gün, ε=0.05, 667 sn
+[dqn tohum 1] gün 22500: doğrulama 7198.5 TL/gün, ε=0.05, 676 sn
+[dqn tohum 0] gün 22500: doğrulama 7185.1 TL/gün, ε=0.05, 682 sn
+[dqn tohum 2] gün 25000: doğrulama 7187.8 TL/gün, ε=0.05, 742 sn
+[dqn tohum 1] gün 25000: doğrulama 7199.7 TL/gün, ε=0.05, 752 sn
+[dqn tohum 0] gün 25000: doğrulama 7182.2 TL/gün, ε=0.05, 758 sn
+[dqn tohum 2] gün 27500: doğrulama 7193.2 TL/gün, ε=0.05, 818 sn
+[dqn tohum 1] gün 27500: doğrulama 7205.0 TL/gün, ε=0.05, 828 sn
+[dqn tohum 0] gün 27500: doğrulama 7195.6 TL/gün, ε=0.05, 835 sn
+[dqn tohum 2] gün 30000: doğrulama 7183.7 TL/gün, ε=0.05, 893 sn
+[dqn tohum 1] gün 30000: doğrulama 7196.3 TL/gün, ε=0.05, 904 sn
+[dqn tohum 0] gün 30000: doğrulama 7186.1 TL/gün, ε=0.05, 910 sn
+[eğitim 1166 sn] süreler: {'q_learning': [194, 191, 186, 186, 178], 'sarsa': [142, 141, 139, 134, 115], 'dqn': [910, 904, 893]}; DQN en iyi gün: [25000, 10000, 10000]
+[test test_2026 bitti]
+[test test_2024 bitti]
+[test test_2025 bitti]
+[test test_2023 bitti]
+                                            toplam  fatura  demant  yipranma  ev_ceza  gecikme_ceza  depo_ceza  ev_hedef_orani  tepe_kw  toplam_std
+yontem                                                                                                                                             
+Referans: hiçbir şey yönetilmiyor           7104.7  6338.3   766.4       0.0      0.0           0.0        0.0             1.0    233.3         NaN
+Mekanik kural (saat programı)               7104.7  6338.3   766.4       0.0      0.0           0.0        0.0             1.0    233.3         NaN
+Akıllı kural (EDF + zirve + ön soğutma)     6933.2  6283.5   643.3       3.2      3.3           0.0        0.0             1.0    195.8         NaN
+Ajan tablo Q-Learning - tek (5 tohum ort.)  6977.3  6295.9   666.5       4.5     10.4           0.0        0.0             1.0    202.9        14.4
+Ajan tablo Q-Learning - topluluk            6973.1  6302.7   656.9       2.1     11.4           0.0        0.0             1.0    199.9         NaN
+Ajan tablo SARSA - tek (5 tohum ort.)       6974.4  6295.6   666.6       2.9      9.3           0.0        0.0             1.0    202.9        17.3
+Ajan tablo SARSA - topluluk                 6967.9  6300.3   654.6       1.9     11.2           0.0        0.0             1.0    199.2         NaN
+Ajan derin DQN - tek (3 tohum ort.)         6910.9  6226.2   668.5       9.1      7.1           0.0        0.0             1.0    203.5        17.6
+Ajan derin DQN - doğrulamada en iyi tohum   6908.6  6235.2   658.8       5.0      9.6           0.0        0.0             1.0    200.5         NaN
+MPC (24 saatlik optimizasyon)               6869.3  5976.7   806.4      64.3      5.2           1.6       15.2             1.0    245.4         NaN
+Üst sınır (yarını bilen ideal plan)         6539.3     NaN     NaN       NaN      NaN           NaN        NaN             NaN    141.3         NaN
+donem                                       test_2023  test_2024  test_2025  test_2026
+yontem                                                                                
+Referans: hiçbir şey yönetilmiyor              6964.4     7402.3     6894.1     7167.8
+Mekanik kural (saat programı)                  6964.4     7402.3     6894.1     7167.8
+Akıllı kural (EDF + zirve + ön soğutma)        6790.6     7232.2     6703.5     7020.4
+Ajan tablo Q-Learning - tek (5 tohum ort.)     6827.8     7285.0     6724.0     7090.6
+Ajan tablo Q-Learning - topluluk               6826.5     7285.3     6719.2     7077.9
+Ajan tablo SARSA - tek (5 tohum ort.)          6831.8     7275.9     6720.9     7087.1
+Ajan tablo SARSA - topluluk                    6823.3     7280.0     6711.5     7073.7
+Ajan derin DQN - tek (3 tohum ort.)            6789.8     7222.4     6665.5     6976.1
+Ajan derin DQN - doğrulamada en iyi tohum      6774.4     7235.0     6660.8     6974.1
+MPC (24 saatlik optimizasyon)                  6804.9     7209.2     6712.3     6726.0
+Üst sınır (yarını bilen ideal plan)            6475.3     6891.4     6368.0     6397.7
+[test 215 sn]
+toplam süre 1695 sn

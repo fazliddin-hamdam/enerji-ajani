@@ -1,0 +1,24 @@
+<section id="yapi" style="gap:28px">
+<p class="kicker">2 · Ajan nasıl çalışıyor?</p>
+<h2>İki ajan, iki tablo</h2>
+<div class="row">
+<div class="card card-agent">
+<h3>Yük ajanı: 7.776 hücre</h3>
+<p style="font-size:28px"><b>648 durum × 12 karar</b></p>
+<p style="font-size:26px">Durum: saat bloğu 6 × fiyat 3 × batarya doluluğu 3 × zirve payı 2 × bekleyen iş 3 × hafta sonu 2.</p>
+<p style="font-size:26px">Karar: 4 fiyat eşiği (2,4 / 3,0 / 3,6 / 4,2 TL) × 3 güç tavanı (140 / 170 / 200 kW).</p>
+</div>
+<div class="card card-agent">
+<h3>Batarya ajanı: 540 hücre</h3>
+<p style="font-size:28px"><b>108 durum × 5 karar</b></p>
+<p style="font-size:26px">Durum: saat bloğu 6 × fiyat 3 × batarya doluluğu 3 × zirve payı 2.</p>
+<p style="font-size:26px">Karar: bekle, yarım şarj, tam şarj, yarım boşalt, tam boşalt.</p>
+</div>
+</div>
+<div class="box col">
+<p style="font-size:30px">Her 4 saatte bir (günde 6 kez) iki ajan kendi tablosuna bakıp karar seçer: çoğunlukla tablodaki en iyisini, zaman zaman rastgele bir şey (keşif).</p>
+<p style="font-size:30px">Sonra sıradan bir zamanlayıcı kararı cihazlara dağıtır: teslimi en yakın iş önce.</p>
+</div>
+<p class="small">Eğitimde yük tablosunun ~%48'i, batarya tablosunun %96'sı denendi; denenmemiş durumda güvenli varsayılan ayar kullanılır.</p>
+<aside>Ajanın yapısı şöyle: iki ajan, iki tablo. Yük ajanının tablosunda altı yüz kırk sekiz durum ve on iki karar var, yani yedi bin yedi yüz yetmiş altı hücre. Batarya ajanının yüz sekiz durumu ve beş kararı var, yani beş yüz kırk hücre. Her dört saatte bir iki ajan kendi tablosuna bakıp karar seçiyor. Sonra sıradan bir zamanlayıcı bu kararı cihazlara dağıtıyor. Yük tablosunun yaklaşık yüzde kırk altısı eğitimde denendi; denenmemiş durumlarda ajan güvenli bir varsayılan ayar kullanıyor.</aside>
+</section>

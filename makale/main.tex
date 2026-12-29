@@ -1,0 +1,413 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[turkish,shorthands=off]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+
+\definecolor{mor}{HTML}{7C3AED}
+\definecolor{koyu}{HTML}{0B1F33}
+\definecolor{acik}{HTML}{EEF3F7}
+\definecolor{teal}{HTML}{0F766E}
+
+\newcommand{\TL}{\,TL}
+
+\begin{document}
+
+\title{Gerçek Veriyle İş Yeri Enerji Yönetimi:\\ İşleri Kendisi Yöneten Dallanan Derin Q-Ağı}
+
+\author{\IEEEauthorblockN{Fazliddin Hamdam}
+\IEEEauthorblockA{Bölüm adı, Üniversite adı\\
+Şehir, Türkiye\\
+e-posta@ornek.edu.tr}}
+
+\maketitle
+
+\begin{abstract}
+Bu çalışmada güneş paneli, batarya, elektrikli araç şarj otoparkı, ertelenebilir makineler ve soğuk depo bulunan bir iş
+yerinin elektrik maliyetini düşüren bir derin pekiştirmeli öğrenme ajanı sunulmaktadır. Simülasyon ortamı gerçek veriyle
+kurulmuştur: EPİAŞ gün öncesi piyasa takas fiyatı (2016--2026, saatlik), ERA5 tabanlı saatlik hava verisi, gerçek bir ofis
+binasının elektrik sayacı ve gerçek bir ofis otoparkının şarj oturumları. Önerilen ajan elle yazılmış bir zamanlayıcıya
+dayanmadan her saat sekiz şarj noktası, üç makine, batarya ve soğuk depo için doğrudan karar verir. Ajan, cihaz başına
+çıkış başları olan dallanan bir derin Q-ağıdır; her cihaz kendi fark ödülünü görür, araç ve makine kararları gerçekleşen
+maliyetle (Monte Carlo) öğrenilir, batarya ve depoda depolanan enerjinin değeri potansiyel tabanlı ödül şekillendirmeyle
+eklenir ve eğitim elle yazılmış bir kuraldan öğrenmeyle (DQfD) başlar. Zamana göre ayrılmış 1.400 gerçek test gününde
+(2023--2026) ajan, saat programlı mekanik kurala göre günlük maliyeti \%2,7 düşürmüş, kendisine öğretmenlik eden elle
+yazılmış zamanlayıcıyı dört test yılının dördünde geçmiş, gerçekçi yöntemler arasında en düşük aylık zirveyi
+(233\,kW'tan 182\,kW'a) elde etmiş ve hizmet kalitesini \%100 korumuştur.
+\end{abstract}
+
+\begin{IEEEkeywords}
+derin pekiştirmeli öğrenme, talep tarafı yönetimi, elektrikli araç şarjı, batarya, zirve yük, DQN
+\end{IEEEkeywords}
+
+\section{Giriş}
+Değişken elektrik fiyatları ve zirve güç bedelleri, iş yerlerinde enerji tüketiminin zamanlamasını önemli bir maliyet
+kalemine dönüştürmektedir. Türkiye'de güneş enerjisi kurulumunun artmasıyla gün öncesi piyasa fiyatlarının gün içi
+şekli de değişmiş; öğle saatleri ucuzlarken akşam saatleri pahalanmıştır (Şekil~\ref{fig:fiyat}). Bu değişim, sabit saat
+pencereleriyle çalışan kuralların zamanla etkinliğini yitirmesine yol açar.
+
+Bir iş yerinde elektrikli araç şarjı, ertelenebilir üretim işleri, batarya ve soğuk depo gibi esnek yükler bir arada
+bulunduğunda karar problemi birleşimsel hale gelir: her saat her cihaz için ne kadar güç çekileceği, teslim süreleri ve
+aylık zirve dikkate alınarak seçilmelidir. Pekiştirmeli öğrenme (PÖ), bu tür ardışık karar problemlerinde modelden
+bağımsız bir çözüm sunar~\cite{sutton2018,vazquez2019}. Ancak pratik uygulamalarda iki güçlük öne çıkar: (i) çok
+sayıda cihaz kararının tek bir ortak ödülle öğrenilmesi kredi atamasını zorlaştırır; (ii) batarya gibi depolama
+kararlarının faydası günler sonra (aylık zirvede) ortaya çıkar.
+
+Bu çalışmanın katkıları şunlardır:
+\begin{itemize}
+\item Gerçek fiyat, hava, bina ve şarj verisiyle kurulmuş, soğuk depo içeren ve zamana göre eğitim/doğrulama/test
+dönemlerine ayrılmış açık bir iş yeri enerji simülasyonu.
+\item Elle yazılmış zamanlayıcı olmadan her saat her cihaz için karar veren, cihaz başlarında ağırlık paylaşan dallanan
+bir derin Q-ağı~\cite{tavakoli2018}.
+\item Fark ödülleri~\cite{wolpert2001}, araç ve makine için gerçekleşen maliyet hedefi, depolanan enerji için potansiyel
+tabanlı ödül şekillendirme~\cite{ng1999} ve öğretmenden öğrenmeyi (DQfD)~\cite{hester2018} birleştiren bir eğitim düzeni.
+\item 1.400 gerçek test gününde mekanik kural, elle yazılmış zamanlayıcı, tablo tabanlı ajanlar, model öngörülü kontrol
+(MPC) ve mükemmel bilgili üst sınırla kapsamlı karşılaştırma.
+\end{itemize}
+
+\section{İlgili Çalışmalar}
+Talep tarafı yönetiminde PÖ uygulamaları kapsamlı biçimde derlenmiştir~\cite{vazquez2019}. Derin Q-ağları
+(DQN)~\cite{mnih2015} ve türevleri (Double DQN~\cite{vanhasselt2016}, dueling mimari~\cite{wang2016}) bina enerji
+optimizasyonunda kullanılmıştır~\cite{mocanu2019}. Çok boyutlu ayrık eylem uzaylarında dallanan mimariler, eylem sayısının
+birleşimsel büyümesini her boyut için ayrı bir çıkış başıyla önler~\cite{tavakoli2018}. Çok ajanlı ve faktörlü sistemlerde
+fark ödülleri, her bileşenin kendi katkısını görmesini sağlayarak öğrenmeyi hızlandırır~\cite{wolpert2001}. Potansiyel tabanlı
+ödül şekillendirme, en iyi politikayı değiştirmeden öğrenme sinyalini zenginleştirir~\cite{ng1999}. Gösterimden öğrenme
+(DQfD), ajanın bir öğretmenin kararlarından başlayıp kendi deneyimiyle onu geçmesine olanak tanır~\cite{hester2018,silver2016}.
+MPC ise tahmin ve optimizasyona dayalı güçlü bir referanstır~\cite{camacho2007}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{sekiller/fiyat_profili.pdf}
+\caption{Yıllara göre ortalama gün içi elektrik fiyatı (EPİAŞ PTF'den, 31 günlük ortalamaya göre ölçeklenmiş). Güneş
+kurulumu arttıkça öğle fiyatı düşmüş, akşam fiyatı yükselmiştir.}
+\label{fig:fiyat}
+\end{figure}
+
+\section{Problem ve Simülasyon Ortamı}
+\subsection{İş yeri}
+İş yerinde bir ofis binası, 100\,kWp güneş paneli, 200\,kWh / 50\,kW batarya (SoC \%10--90, şarj ve deşarj verimi 0,95),
+sekiz şarj noktalı (11\,kW, beş kademeli akım) bir otopark, üç ertelenebilir makine (fırın 30\,kW, pres 20\,kW, yıkama
+15\,kW; günlük işler teslim saatine kadar bitmelidir) ve 25\,kW kompresörlü bir soğuk depo bulunur. Zaman adımı bir
+saattir; batarya doluluğu, depo sıcaklığı ve bitmemiş işler günler arasında taşınır, aylık zirve takvim ayının başında
+sıfırlanır.
+
+\subsection{Maliyet}
+$t$ saatinde şebekeden net çekiş $n_t$ olmak üzere saatlik maliyet
+\begin{multline}
+c_t = p_t\,[n_t]^+ - p_s\,[-n_t]^+ + \lambda_D\,\big[[n_t]^+ - P_t\big]^+ + w_t \\
++ \lambda_{EV} e_t + \lambda_M \ell_t + \lambda_T \delta_t
+\label{eq:maliyet}
+\end{multline}
+biçimindedir. Burada $p_t$ alış fiyatı, $p_s=1$\TL/kWh satış fiyatı, $P_t$ ayın o ana kadarki zirvesi,
+$\lambda_D=100$\TL/kW artımlı zirve bedeli (aylık toplamı ay sonu zirve bedeline eşittir), $w_t$ batarya yıpranması,
+$e_t$ ayrılan araçların eksik enerjisi ($\lambda_{EV}=10$\TL/kWh), $\ell_t$ geciken makine sayısı
+($\lambda_M=150$\TL/saat) ve $\delta_t$ depo sıcaklığının 1--5\,°C bandından sapmasıdır ($\lambda_T=40$\TL/°C$\cdot$saat).
+Ceza katsayıları varsayımdır. Hiçbir güvenlik filtresi kullanılmaz; hizmet kalitesi yalnızca cezalarla korunur.
+
+\subsection{Soğuk depo}
+Depo sıcaklığı
+\begin{equation}
+T_{t+1} = T_t + \frac{UA_t\,(T^{\mathrm{ort}}_t - T_t) - \mathrm{COP}(T^{\text{dış}}_t)\,P^{d}_t}{C}
+\label{eq:depo}
+\end{equation}
+ile güncellenir; $C=60$\,kWh/°C, $UA_t$ iş saatlerinde 1,6, diğer saatlerde 0,7\,kW/°C, $T^{\mathrm{ort}}_t =
+\max(T^{\text{dış}}_t, 10)$\,°C (depo bina içindedir) ve $\mathrm{COP} = 4{,}0 - 0{,}07\,(T^{\text{dış}}-10)$, $[1{,}5;\,4{,}5]$
+aralığında. Isıl kütle bir enerji deposu gibi davranır: ucuz saatte önceden soğutmak kompresör yükünü kaydırır.
+
+\subsection{Veri}
+Kullanılan gerçek veriler Tablo~\ref{tab:veri}'de verilmiştir. Elektrik fiyatı
+$p_t = 1{,}2 + 2{,}0\cdot \mathrm{PTF}_t/\overline{\mathrm{PTF}}^{31\,\text{gün}}_t$\TL/kWh olarak alınmıştır: sabit
+bileşen dağıtım ve vergi gibi saatten bağımsız kalemleri, ikinci terim enflasyondan arındırılmış piyasa fiyatını temsil
+eder. Gün öncesi fiyat EPİAŞ'ın yayın saatine uygun olarak bir sonraki gün için 14:00'ten sonra bilinir. Bina ve araç verisi
+simülasyon takvimine aynı hafta günü ve mevsim seçilerek eşlenmiştir; araç verisinde test günleri, eğitimde kullanılmayan
+gerçek günlerden seçilmiştir. Makine işleri sabit tohumlu bir modelle üretilir. Veri zamana göre bölünmüştür: eğitim
+2016--2021 (2.192 gün, 12.010 şarj oturumu), doğrulama 2022, test 2023-01-01 -- 2026-10-31 (1.400 gün, 7.642 oturum).
+
+\begin{table}[t]
+\caption{Gerçek veri kaynakları}
+\label{tab:veri}
+\centering
+\footnotesize
+\begin{tabular}{p{1.45cm}p{3.35cm}p{2.5cm}}
+\toprule
+Bileşen & Kaynak & Dönem \\
+\midrule
+Fiyat & EPİAŞ gün öncesi PTF~\cite{epias,zenodo_ptf} & 2016--2026, saatlik \\
+Güneş, sıcaklık & Open-Meteo / ERA5, Gebze~\cite{openmeteo,era5} & 2016--2026, saatlik \\
+Bina yükü & BDG2 ofis binası~\cite{bdg2} & 2016--2017, saatlik \\
+Araç şarjı & Ofis otoparkı, Utrecht~\cite{ev_4tu} & 2021--2024, oturum \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Yöntem}
+\subsection{Eylem ve gözlem uzayı}
+Ajan her saat 13 karar verir (Tablo~\ref{tab:eylem}). Araç seçenekleri, aracın ayrılmadan hedefine yetişmesi için gereken
+en düşük kademe $z_t = \min\{k : (\text{kalan süre}-1)\,P_{\max}\eta + k\,P_{\max}\eta/4 \ge \text{kalan enerji}\}$ üzerine
+tanımlanır; bu yalnızca aritmetiktir ve hangi saatte fazladan şarj edileceğine ajan karar verir. Gözlem 53 genel özellik
+(saat, takvim, batarya ve depo durumu, aylık zirve payı, bugün ve yarının 24 saatlik fiyat eğrisi vb.), her şarj noktası
+için 7 özellik (bağlantı, kalan enerji, kalan süre, pay, gereken kademe, şimdiki fiyatın aracın penceresindeki sırası) ve
+her makine için 7 özellik içerir (toplam 130).
+
+\begin{table}[t]
+\caption{Ajanın her saatteki kararları}
+\label{tab:eylem}
+\centering
+\footnotesize
+\begin{tabular}{p{1.6cm}p{5.8cm}}
+\toprule
+Cihaz & Seçenekler \\
+\midrule
+8 şarj noktası & en az gereken kademe $z_t$ / $z_t{+}1$ / $z_t{+}2$ / tam güç \\
+3 makine & şimdi çalış / pay bitince çalış \\
+Batarya & bekle / güvenli şarj / zirve kes / zirve kes + güvenli şarj / yarım deşarj \\
+Soğuk depo & termostat hedefi 1,6 / 2,3 / 3,0 / 3,7 / 4,4\,°C \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ağ mimarisi}
+Ağ (Şekil~\ref{fig:ag}) genel özellikleri iki katmanlı (256 nöron) ortak bir gövdeden geçirir. Her şarj noktası için aynı
+araç başı, gövde çıktısını ve o noktanın özelliklerini alarak dört seçeneğin değerini üretir; makine başı da benzer biçimde
+üç makine arasında paylaşılır. Batarya ve depo için ayrı başlar vardır. Her baş dueling yapıdadır~\cite{wang2016}:
+\begin{equation}
+Q_d(s,a) = V(s) + A_d(s,a) - \tfrac{1}{|\mathcal{A}_d|}\textstyle\sum_{a'} A_d(s,a').
+\end{equation}
+Ağın toplam parametre sayısı 151.194'tür.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, kutu/.style={draw=none, fill=acik, rounded corners=2pt, minimum height=0.55cm, align=center},
+  koyukutu/.style={draw=none, fill=koyu, text=white, rounded corners=2pt, minimum height=0.9cm, align=center},
+  bas/.style={draw=none, fill=mor, text=white, rounded corners=2pt, minimum width=3.1cm, minimum height=0.48cm, align=center},
+  bas2/.style={draw=none, fill=teal, text=white, rounded corners=2pt, minimum width=3.1cm, minimum height=0.48cm, align=center},
+  ok/.style={-{Stealth[length=4pt]}, gray}]
+\node[kutu] (g) {53 genel\\özellik};
+\node[koyukutu, right=0.45cm of g] (b) {Ortak gövde\\256 $\rightarrow$ 256};
+\node[bas, right=0.55cm of b, yshift=0.9cm] (e) {8$\times$ araç başı (ortak) $\rightarrow$ 4};
+\node[bas, below=0.12cm of e] (m) {3$\times$ makine başı (ortak) $\rightarrow$ 2};
+\node[bas2, below=0.12cm of m] (bt) {Batarya başı $\rightarrow$ 5};
+\node[bas2, below=0.12cm of bt] (d) {Depo başı $\rightarrow$ 5};
+\draw[ok] (g) -- (b);
+\foreach \x in {e,m,bt,d} \draw[ok] (b.east) -- (\x.west);
+\end{tikzpicture}
+\caption{Dallanan derin Q-ağı: ortak gövde ve cihaz başına çıkış başları. Araç ve makine başları, gövde çıktısına ek olarak
+o cihazın kendi özelliklerini alır ve cihazlar arasında ağırlık paylaşır.}
+\label{fig:ag}
+\end{figure}
+
+\subsection{Fark ödülleri}
+Tek bir ortak ödülde 13 kararın etkisi birbirine karışır. Bu nedenle her cihaz $i$ kendi fark ödülünü görür~\cite{wolpert2001}:
+\begin{equation}
+r^i_t = -\big[c^{\text{şebeke}}(n_t) - c^{\text{şebeke}}(n_t - \Delta n^i_t)\big] - \kappa^i_t,
+\label{eq:fark}
+\end{equation}
+burada $c^{\text{şebeke}}$ (\ref{eq:maliyet}) denklemindeki fatura ve zirve terimleri, $\Delta n^i_t$ cihazın şebeke
+çekişine katkısı ve $\kappa^i_t$ cihazın kendi cezasıdır (eksik şarj, gecikme, depo sapması, batarya yıpranması).
+
+\subsection{Depolanan enerjinin değeri}
+Batarya şarjının bedeli hemen ödenirken faydası günler sonra aylık zirvede ortaya çıkar. Potansiyel tabanlı
+şekillendirme~\cite{ng1999} ile
+\begin{equation}
+r'_t = r_t + \gamma\,\Phi(s_{t+1}) - \Phi(s_t),\quad \Phi_{\mathrm{bat}} = v\,E_t,\quad
+\Phi_{\mathrm{depo}} = \frac{v\,C}{\mathrm{COP}_{\mathrm{ref}}}\,(T^{*} - T_t)
+\end{equation}
+eklenir; $E_t$ bataryadaki enerji, $v=3{,}2$\TL/kWh ortalama fiyat, $T^{*}=3$\,°C'dir. Bu dönüşüm en iyi politikayı
+değiştirmez, yalnızca depolamanın değerini o saatte görünür kılar. Araç ve makine için de kaçınılmaz hale gelen eksik
+ve gecikme cezası aynı biçimde potansiyel olarak eklenir.
+
+\subsection{Öğrenme hedefleri}
+Her araç oturumu ve her iş sonlu bir bölümdür. Araç ve makine başları için hedef, o cihazın bölüm sonuna kadar gerçekleşen
+fark ödülleri toplamıdır (Monte Carlo, indirimsiz): $y^i_t = \sum_{k=t}^{T_i} r^i_k$. Bu hedef ağın kendi tahminine dayanmadığı
+için aşırı iyimser tahmine karşı dayanıklıdır. Sürekli çalışan batarya ve depo başları Double DQN~\cite{vanhasselt2016} ile
+öğrenir: $y_t = r_t + \gamma\,Q^{-}_d\big(s_{t+1}, \arg\max_a Q_d(s_{t+1},a)\big)$, $\gamma=0{,}99$. Kayıp, etkin
+başlar üzerinde Huber kaybıdır; boş şarj noktası ve hazır işi olmayan makinenin başı kayba katılmaz.
+
+\subsection{Öğretmenle başlama}
+Eğitimin ilk \%40'ında kararların bir kısmı elle yazılmış zamanlayıcıdan (akıllı kural) gelir; bu olasılık 1'den 0'a
+doğrusal olarak iner, ardından ajan tamamen kendi kararlarıyla devam eder. Öğretmen kararlarına DQfD marj kaybı
+eklenir~\cite{hester2018}:
+\begin{equation}
+J_E = \max_{a}\big[Q_d(s,a) + \ell(a_E,a)\big] - Q_d(s,a_E),
+\end{equation}
+$\ell(a_E,a)=0{,}8$ ($a\neq a_E$). Böylece ajan öğretmen düzeyinden başlar ve öğretmenden, kendi değer tahmini açıkça daha
+iyi bir seçenek gösterdiğinde sapar. Eğitim ayarları Tablo~\ref{tab:ayar}'da özetlenmiştir.
+
+\begin{table}[t]
+\caption{Eğitim ayarları}
+\label{tab:ayar}
+\centering
+\footnotesize
+\begin{tabular}{ll}
+\toprule
+Eğitim süresi & 10.000 gün ($\approx$\,4,6 tur), 240.000 saatlik karar \\
+Gradyan adımı & $\approx$\,120.000 (iki kararda bir), parti 128 \\
+Optimizasyon & Adam~\cite{kingma2015}, öğrenme hızı $2\cdot10^{-4}$, gradyan kırpma 10 \\
+Deneyim havuzu & 300.000; yumuşak hedef ağı $\tau=0{,}005$ \\
+Keşif & öğretmen evresinde \%10 $\rightarrow$ \%3 \\
+Öğretmen & ilk \%40, olasılık 1 $\rightarrow$ 0; marj 0,8 \\
+Tohum, süre & 3 tohum; tohum başına $\approx$\,41 dk (dizüstü, yalnız işlemci) \\
+Model seçimi & 2022 doğrulama yılında her 1.000 günde; en iyi ağ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Deney Düzeni}
+Tüm yöntemler aynı simülasyonda, aynı cezalarla ve güvenlik filtresi olmadan ölçülmüştür:
+\begin{itemize}
+\item \textbf{Mekanik kural:} saat programlı batarya; araç ve makineler hemen çalışır. Saat pencereleri 2022'de ızgara
+aramasıyla seçilmiştir (``bataryayı kullanma'' seçeneği dahil).
+\item \textbf{Akıllı kural:} elle yazılmış zamanlayıcı (teslimi en yakın iş önce, gün öncesi fiyat yüzdeliği ve güç tavanı)
++ zirve kesen batarya + ucuz saatte ön soğutma; 864 kombinasyon arasından 2022'de seçilmiştir.
+\item \textbf{Ajan (tablo / derin blok):} her dört saatte bir akıllı kuraldaki zamanlayıcının ayarını, batarya ve depo modunu
+seçen tablo tabanlı (SARSA) ve dallanan DQN ajanları.
+\item \textbf{MPC:} her saat 24 saatlik karma tam sayılı doğrusal programı HiGHS~\cite{highs} ile çözer; güneş ve sıcaklığı
+tam bildiği varsayılmıştır.
+\item \textbf{Üst sınır:} her takvim ayını önceden bilen doğrusal program (gerçekte ulaşılamaz).
+\end{itemize}
+Ölçüt, test dönemlerinin gün sayısıyla ağırlıklı günlük toplam maliyettir (\ref{eq:maliyet}).
+
+\section{Sonuçlar}
+\subsection{Ana sonuç}
+Tablo~\ref{tab:sonuc} ve Şekil~\ref{fig:tasarruf} test sonuçlarını göstermektedir. Önerilen ajan günlük maliyeti mekanik
+kurala göre 192\TL (\%2,7) düşürmüştür; üç tohum arasındaki standart sapma yalnızca 8,8\TL/gündür. Ajan, elle yazılmış
+zamanlayıcıyı (akıllı kural) ve onun ayarını seçen derin blok ajanını geçmiş, gerçekçi yöntemler içinde en düşük zirve
+cezasına ve aylık zirveye ulaşmıştır. Araçların tamamı hedefe dolmuş, geciken iş ve depo bant ihlali olmamıştır.
+
+\begin{table}[t]
+\caption{Test sonuçları (2023--2026, 1.400 gün, TL/gün)}
+\label{tab:sonuc}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Yöntem & Toplam & Fatura & Zirve & Hizmet & Zirve \\
+ & & & cezası & cezası & (kW) \\
+\midrule
+Mekanik kural & 7.104,7 & 6.338 & 766 & 0,0 & 233 \\
+Ajan: tablo & 6.971,2 & 6.303 & 616 & 11,1 & 188 \\
+Akıllı kural & 6.933,2 & 6.283 & 643 & 3,3 & 196 \\
+Ajan: derin blok & 6.917,4 & 6.233 & 662 & 9,3 & 202 \\
+\textbf{Önerilen ajan} & \textbf{6.912,5} & 6.281 & \textbf{599} & \textbf{0,0} & \textbf{182} \\
+MPC & 6.869,3 & 5.977 & 806 & 22,0 & 245 \\
+\midrule
+Üst sınır & 6.539,3 & -- & -- & -- & 141 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{sekiller/tasarruf.pdf}
+\caption{Mekanik kurala göre günlük tasarruf (test, 2023--2026).}
+\label{fig:tasarruf}
+\end{figure}
+
+\subsection{Yıllara göre}
+Tablo~\ref{tab:yil}'de görüldüğü gibi ajan dört test yılının dördünde hem mekanik kuraldan hem de öğretmeni olan akıllı
+kuraldan ucuzdur; 2023 ve 2025'te MPC'yi de geçmektedir. MPC'nin 2026'daki üstünlüğü, bu yıl öğle ve akşam fiyatları
+arasındaki farkın belirgin biçimde açılmasıyla (Şekil~\ref{fig:fiyat}) ilişkilidir: 24 saatlik planlama ufku, yükleri ucuz
+öğle saatlerine yığmayı mümkün kılmaktadır.
+
+\begin{table}[t]
+\caption{Yıllara göre test maliyeti (TL/gün; 2026: Ocak--Ekim)}
+\label{tab:yil}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Yöntem & 2023 & 2024 & 2025 & 2026 \\
+\midrule
+Mekanik kural & 6.964 & 7.402 & 6.894 & 7.168 \\
+Akıllı kural & 6.791 & 7.232 & 6.704 & 7.020 \\
+Ajan: derin blok & 6.798 & 7.238 & 6.677 & 6.965 \\
+\textbf{Önerilen ajan} & \textbf{6.778} & 7.220 & 6.684 & 6.978 \\
+MPC & 6.805 & \textbf{7.209} & 6.712 & \textbf{6.726} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ajanın davranışı}
+Şekil~\ref{fig:profil}, 2025 yılının saatlik ortalamalarını göstermektedir. Mekanik kuralda araçlar geldikleri anda tam
+güçle şarj olur ve makineler hazır olur olmaz çalışır; araç ve makine yükü sabah saat 08 civarında 75\,kW'a çıkar.
+Ajan aynı işi öğleden sonraya yayar (en fazla yaklaşık 42\,kW) ve bataryayı gece ile öğleden sonra doldurup sabah ve öğle
+zirvelerinde boşaltır. Böylece şebekeden çekilen günlük tepe ortalaması 150\,kW'tan 111\,kW'a, aylık zirve 233\,kW'tan
+182\,kW'a iner. Bu davranış ajana açıkça öğretilmemiş, cihaz ödüllerinden öğrenilmiştir.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{sekiller/profil_2025.pdf}
+\caption{2025 saatlik ortalama şebeke çekişi ve araç + makine yükü: mekanik kural ve önerilen ajan.}
+\label{fig:profil}
+\end{figure}
+
+\subsection{Öğrenme eğrisi ve tasarım bileşenleri}
+Şekil~\ref{fig:egri} doğrulama yılındaki öğrenme eğrisini göstermektedir: ajan ilk 1.000 günde öğretmen düzeyine gelir
+ve ardından onu geçer. Tablo~\ref{tab:ablasyon}, tasarım bileşenlerinin doğrulama maliyetine katkısını özetler.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{sekiller/ogrenme_egrisi.pdf}
+\caption{Doğrulama yılı (2022) maliyeti; eğitim günü boyunca üç tohum. Kesikli çizgi: öğretmen (akıllı kural).}
+\label{fig:egri}
+\end{figure}
+
+\begin{table}[t]
+\caption{Tasarım bileşenleri ve doğrulama maliyeti (2022, TL/gün, üç tohumun en iyi değerleri)}
+\label{tab:ablasyon}
+\centering
+\footnotesize
+\begin{tabular}{p{5.0cm}r}
+\toprule
+Yapılandırma & Doğrulama \\
+\midrule
+Mekanik kural (referans) & 7.359,5 \\
+Ortak ödül, fiziksel kademeler & 7.336,0 \\
++ fark ödülü, Monte Carlo hedef, yetişebilir seçenekler & 7.228--7.236 \\
++ depolanan enerjinin değeri, öğretmenle başlama (önerilen) & \textbf{7.152--7.159} \\
+\midrule
+Öğretmen (akıllı kural) & 7.185,8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Tartışma}
+Gerçek fiyat verisi önemli bir bulguyu ortaya koymuştur: 2022'de seçilen en iyi saat programı bataryayı hiç kullanmamaktır;
+bataryalı en iyi program testte günlük maliyeti 19\TL artırmaktadır. Gerçek gün içi fiyat farkı, gece al--akşam kullan
+stratejisinin verim kaybını ve yıpranmasını karşılamamakta; bataryanın değeri zirve kesmede ortaya çıkmaktadır. Önerilen
+ajan bu değeri öğrenmiş ve bataryayı zirve kesme amacıyla kullanmıştır.
+
+Öğretmenle başlama, ajanın iyi bir başlangıç noktasından öğrenmesini sağlamış; marj kaybı sayesinde ajan öğretmenden
+yalnızca daha iyi bir seçenek bulduğu durumlarda sapmış ve sonuçta öğretmenini her test yılında geçmiştir. MPC ile kalan
+fark büyük ölçüde 2026'dan kaynaklanmaktadır; ajana daha uzun ufuklu fiyat bilgisi vermek ve öğrenme ile optimizasyonu
+birleştirmek gelecek çalışmanın konusudur. Mükemmel bilgili üst sınır, ek iyileştirme potansiyeli olduğunu göstermektedir.
+
+Simülasyonda makine işleri modelle üretilmekte, depo parametreleri ve ceza katsayıları varsayıma dayanmaktadır; bina ve
+araç verileri farklı ülkelerden alınıp Türkiye takvimine eşlenmiştir. Gerçek bir iş yerine geçişte ajanın önce öneri
+modunda, gerçek ölçümlerle doğrulanması önerilir.
+
+\section{Sonuç}
+Bu çalışmada gerçek veriyle kurulmuş bir iş yeri ortamında, işleri elle yazılmış bir zamanlayıcıya dayanmadan kendisi
+yöneten dallanan bir derin Q-ağı geliştirilmiştir. Fark ödülleri, gerçekleşen maliyet hedefi, depolanan enerjinin değeri
+ve öğretmenle başlamanın birleşimi; ajanın 1.400 gerçek test gününde mekanik kurala göre maliyeti \%2,7 düşürmesini,
+elle yazılmış zamanlayıcıyı dört test yılının dördünde geçmesini ve en düşük aylık zirveyi hizmet kalitesinden ödün
+vermeden elde etmesini sağlamıştır.
+
+\section*{Kod ve Veri}
+Kaynak kod, işlenmiş veri ve tüm deneyler: \url{https://github.com/fazliddin-hamdam/enerji-ajani}. Video sunum:
+\url{https://youtu.be/VIDEO-BAGLANTISI}. Deneyler sabit rastgele tohumlarla tekrarlanabilir.
+
+\bibliographystyle{IEEEtran}
+\bibliography{kaynaklar}
+
+\end{document}

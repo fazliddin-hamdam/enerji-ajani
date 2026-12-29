@@ -2,7 +2,9 @@ VİDEO METNİ (kısa, yaklaşık 5 dakika)
 =====================================
 
 Çekim: sunumu aç (tam ekran), Win + Alt + R ile kaydı başlat/durdur. Hata yaparsan son cümleyi tekrar söyle, sonra kes.
-Sunum: https://claude.ai/artifact/WQZ22dSDxVTcZFHbJ43sgQ   (12 slayt, sağ ok ile ilerle)
+Sunum: https://claude.ai/artifact/WQZ22dSDxVTcZFHbJ43sgQ   (sağ ok ile ilerle)
+NOT: Sunum sonradan genişletildi: HTML sunum 18 slayt; PowerPoint sürümü sunum/Enerji_Ajani_Sunum.pptx 26 slayt (konuşmacı notlu).
+Bu video metni ilk 12 slaytın akışına göre yazıldı; canlı sunumda teknik sorular için docs/Sunum_Soru_Cevap.md'ye bak.
 Kayıt sırasında hiçbir şey çalıştırma.
 
 

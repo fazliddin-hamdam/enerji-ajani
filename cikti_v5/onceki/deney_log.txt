@@ -1,0 +1,59 @@
+[cihaz-dqn tohum 1] gün 1000: doğrulama 7294.1 TL/gün (fatura 6539, zirve 754, yıpr 1, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.68, 198 sn
+[cihaz-dqn tohum 2] gün 1000: doğrulama 7391.3 TL/gün (fatura 6598, zirve 793, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.68, 198 sn
+[cihaz-dqn tohum 0] gün 1000: doğrulama 7283.2 TL/gün (fatura 6552, zirve 731, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.68, 201 sn
+[cihaz-dqn tohum 2] gün 2000: doğrulama 7228.2 TL/gün (fatura 6544, zirve 684, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.35, 443 sn
+[cihaz-dqn tohum 1] gün 2000: doğrulama 7318.2 TL/gün (fatura 6561, zirve 757, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.35, 446 sn
+[cihaz-dqn tohum 0] gün 2000: doğrulama 7276.5 TL/gün (fatura 6552, zirve 724, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.35, 450 sn
+[cihaz-dqn tohum 2] gün 3000: doğrulama 7258.8 TL/gün (fatura 6552, zirve 707, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.03, 697 sn
+[cihaz-dqn tohum 1] gün 3000: doğrulama 7295.3 TL/gün (fatura 6552, zirve 744, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.03, 701 sn
+[cihaz-dqn tohum 0] gün 3000: doğrulama 7308.0 TL/gün (fatura 6580, zirve 728, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.03, 707 sn
+[cihaz-dqn tohum 2] gün 4000: doğrulama 7301.9 TL/gün (fatura 6570, zirve 732, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.03, 947 sn
+[cihaz-dqn tohum 1] gün 4000: doğrulama 7276.3 TL/gün (fatura 6557, zirve 719, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.03, 951 sn
+[cihaz-dqn tohum 0] gün 4000: doğrulama 7261.0 TL/gün (fatura 6554, zirve 707, yıpr 1, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.03, 956 sn
+[cihaz-dqn tohum 2] gün 5000: doğrulama 7305.2 TL/gün (fatura 6573, zirve 732, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.03, 1197 sn
+[cihaz-dqn tohum 1] gün 5000: doğrulama 7246.8 TL/gün (fatura 6557, zirve 689, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.03, 1201 sn
+[cihaz-dqn tohum 0] gün 5000: doğrulama 7250.8 TL/gün (fatura 6549, zirve 702, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.03, 1208 sn
+[cihaz-dqn tohum 2] gün 6000: doğrulama 7308.8 TL/gün (fatura 6581, zirve 728, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.03, 1448 sn
+[cihaz-dqn tohum 1] gün 6000: doğrulama 7274.2 TL/gün (fatura 6576, zirve 698, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.03, 1455 sn
+[cihaz-dqn tohum 0] gün 6000: doğrulama 7246.9 TL/gün (fatura 6575, zirve 672, yıpr 1, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.03, 1462 sn
+[cihaz-dqn tohum 2] gün 7000: doğrulama 7299.9 TL/gün (fatura 6577, zirve 723, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.03, 1702 sn
+[cihaz-dqn tohum 1] gün 7000: doğrulama 7244.2 TL/gün (fatura 6562, zirve 682, yıpr 1, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.03, 1710 sn
+[cihaz-dqn tohum 0] gün 7000: doğrulama 7249.8 TL/gün (fatura 6576, zirve 674, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.03, 1719 sn
+[cihaz-dqn tohum 2] gün 8000: doğrulama 7301.4 TL/gün (fatura 6579, zirve 722, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.03, 1954 sn
+[cihaz-dqn tohum 1] gün 8000: doğrulama 7235.9 TL/gün (fatura 6568, zirve 668, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.03, 1964 sn
+[cihaz-dqn tohum 0] gün 8000: doğrulama 7235.3 TL/gün (fatura 6570, zirve 665, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.03, 1975 sn
+[cihaz-dqn tohum 2] gün 9000: doğrulama 7301.4 TL/gün (fatura 6578, zirve 724, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.03, 2209 sn
+[cihaz-dqn tohum 1] gün 9000: doğrulama 7268.4 TL/gün (fatura 6580, zirve 688, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.03, 2218 sn
+[cihaz-dqn tohum 0] gün 9000: doğrulama 7246.9 TL/gün (fatura 6580, zirve 667, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.03, 2231 sn
+[cihaz-dqn tohum 2] gün 10000: doğrulama 7331.2 TL/gün (fatura 6580, zirve 751, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.03, 2461 sn
+[cihaz-dqn tohum 1] gün 10000: doğrulama 7245.8 TL/gün (fatura 6571, zirve 674, yıpr 0, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.03, 2470 sn
+[cihaz-dqn tohum 0] gün 10000: doğrulama 7233.9 TL/gün (fatura 6579, zirve 655, yıpr 1, araç 0, gecikme 0, depo 0), araç hedefi 1.000, ε=0.03, 2477 sn
+[eğitim 2487 sn] en iyi gün: [10000, 8000, 2000]
+[test test_2026 bitti]
+[test test_2024 bitti]
+[test test_2025 bitti]
+[test test_2023 bitti]
+                                                          toplam   fatura  demant  yipranma  ev_ceza  gecikme_ceza  depo_ceza  ev_hedef_orani  makine_gecikme_saat  tepe_kw  toplam_std
+yontem                                                                                                                                                                                 
+Referans: hiçbir şey yönetilmiyor                        7104.71  6338.27  766.43      0.00     0.00          0.00       0.00            1.00                 0.00   233.27         NaN
+Mekanik kural (saat programı)                            7104.71  6338.27  766.43      0.00     0.00          0.00       0.00            1.00                 0.00   233.27         NaN
+Akıllı kural (elle yazılmış EDF zamanlayıcı)             6933.23  6283.48  643.32      3.17     3.26          0.00       0.00            0.99                 0.00   195.80         NaN
+Ajan tablo (EDF ayarı seçer, SARSA topluluk)             6971.22  6303.24  616.31     40.61    11.06          0.00       0.00            0.96                 0.00   187.58         NaN
+Ajan derin blok (EDF ayarı seçer, 3 tohum ort.)          6917.42  6233.26  662.46     12.39     9.31          0.00       0.00            0.96                 0.00   201.63       20.35
+Ajan derin, işleri kendisi yönetir (3 tohum ort.)        7004.58  6335.01  668.47      1.09     0.00          0.00       0.00            1.00                 0.00   203.45       17.74
+Ajan derin, işleri kendisi yönetir (doğrulamada en iyi)  6982.14  6296.71  685.24      0.18     0.00          0.00       0.00            1.00                 0.00   208.56         NaN
+MPC (24 saatlik optimizasyon)                            6869.35  5976.67  806.39     64.29     5.18          1.61      15.21            0.99                 0.01   245.42         NaN
+Üst sınır (yarını bilen ideal plan)                      6539.26      NaN     NaN       NaN      NaN           NaN        NaN             NaN                  NaN   141.31         NaN
+donem                                                    test_2023  test_2024  test_2025  test_2026
+yontem                                                                                             
+Referans: hiçbir şey yönetilmiyor                           6964.4     7402.3     6894.1     7167.8
+Mekanik kural (saat programı)                               6964.4     7402.3     6894.1     7167.8
+Akıllı kural (elle yazılmış EDF zamanlayıcı)                6790.6     7232.2     6703.5     7020.4
+Ajan tablo (EDF ayarı seçer, SARSA topluluk)                6815.1     7264.3     6727.8     7098.2
+Ajan derin blok (EDF ayarı seçer, 3 tohum ort.)             6797.6     7237.5     6677.0     6964.6
+Ajan derin, işleri kendisi yönetir (3 tohum ort.)           6870.2     7284.4     6769.1     7111.7
+Ajan derin, işleri kendisi yönetir (doğrulamada en iyi)     6856.9     7266.6     6755.9     7061.6
+MPC (24 saatlik optimizasyon)                               6804.9     7209.2     6712.3     6726.0
+Üst sınır (yarını bilen ideal plan)                         6475.3     6891.4     6368.0     6397.7
+[test 216 sn]
+toplam süre 2703 sn

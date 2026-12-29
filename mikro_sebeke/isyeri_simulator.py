@@ -41,6 +41,8 @@ from .esnek_yuk import (
     kontrolsuz_ev_profili,
     kontrolsuz_makine_profili,
 )
+from .soguk_depo import adim as depo_adim, ihlal as depo_ihlal, kontrolcu as depo_kontrolcu
+from .soguk_depo import kontrolsuz_profil as depo_kontrolsuz_profil
 from .tarife import Tarife
 
 # Batarya eylem seviyeleri (eski simulator.py ile aynı): 0 tam şarj .. 4 tam deşarj.
@@ -59,11 +61,13 @@ class IsyeriEylemi(NamedTuple):
     ev: nokta başına seviye indeksi (``cfg.ev.seviyeler``); boş noktaya verilen değer yok sayılır.
     makine: makine başına 0/1 (çalıştır); hazır işi olmayan makineye verilen değer yok sayılır.
     batarya: 0..4 (``BATARYA_SEVIYELERI``).
+    depo: (v4) kompresör seviye indeksi (``cfg.depo.seviyeler``); -1 = depo kendi normal termostatıyla çalışır.
     """
 
     ev: tuple
     makine: tuple
     batarya: int
+    depo: int = -1
 
 
 class EvGozlem(NamedTuple):
@@ -99,14 +103,24 @@ class IsyeriGozlem(NamedTuple):
     makine: tuple      # makine başına MakineGozlem
     fiyat_tahmini: tuple | None = None   # bilgi_seviyesi >= 1: önümüzdeki 24 saatin gün-öncesi fiyat tahmini (şimdiki saatten başlar)
     varis_tahmini: tuple | None = None   # bilgi_seviyesi >= 2: önümüzdeki 24 saatin araç varışı adedi tahmini
+    depo_sicaklik: float | None = None   # (v4) soğuk depo sıcaklığı (°C); depo kapalıysa None
+    dis_sicaklik: float | None = None    # (v4) şimdiki dış sıcaklık (°C)
+    hafta_sonu: bool | None = None       # (v4) takvimden bilinen hafta sonu bilgisi
+    ay_gunu: int | None = None           # (v4) ay içindeki gün (0..): aylık tepe ay başında sıfırlanır
 
 
-def _eylem_coz(eylem, n_ev: int, n_ev_seviye: int, n_mak: int):
-    """Eylemi (ev, makine, batarya) listelerine çevirir ve doğrular; hatada ``GecersizEylemHatasi``."""
+def _eylem_coz(eylem, n_ev: int, n_ev_seviye: int, n_mak: int, n_depo: int = 0):
+    """Eylemi (ev, makine, batarya[, depo]) listelerine çevirir ve doğrular; hatada ``GecersizEylemHatasi``."""
     try:
-        ev, mak, bat = eylem
+        if len(eylem) == 4:
+            ev, mak, bat, dep = eylem
+        else:
+            ev, mak, bat = eylem
+            dep = -1
     except (TypeError, ValueError):
         raise GecersizEylemHatasi(f"eylem IsyeriEylemi(ev, makine, batarya) olmalı, gelen: {eylem!r}")
+    if isinstance(dep, bool) or not isinstance(dep, Integral) or not -1 <= dep < max(n_depo, 1):
+        raise GecersizEylemHatasi(f"depo eylemi -1..{max(n_depo, 1) - 1} tam sayı olmalı: {dep!r}")
     if (isinstance(bat, bool) or not isinstance(bat, Integral)
             or not 0 <= bat < BATARYA_EYLEM_SAYISI):
         raise GecersizEylemHatasi(f"batarya eylemi 0..{BATARYA_EYLEM_SAYISI - 1} tam sayı olmalı: {bat!r}")
@@ -123,7 +137,7 @@ def _eylem_coz(eylem, n_ev: int, n_ev_seviye: int, n_mak: int):
     for c in mak:
         if not isinstance(c, (bool, Integral)) or c not in (0, 1):
             raise GecersizEylemHatasi(f"makine eylemi 0/1 olmalı: {c!r}")
-    return [int(s) for s in ev], [bool(c) for c in mak], int(bat)
+    return [int(s) for s in ev], [bool(c) for c in mak], int(bat), int(dep)
 
 
 class IsyeriOrtami:
@@ -161,6 +175,13 @@ class IsyeriOrtami:
         self._mak_guc = tuple(float(m.guc_kw) for m in self._mak)
         self._bekleme = float(mk.bekleme_kw)
         self._gec_ceza = float(mk.gecikme_ceza_tl_saat)
+        self._dcfg = cfg.depo
+        self._depo = bool(cfg.depo.etkin)
+        self._n_depo = len(cfg.depo.seviyeler) if self._depo else 0
+        self._t_depo = float(cfg.depo.t_baslangic)
+        self._tdis = [15.0] * _GUN_SAATI
+        self._hs = False
+        self._gunoncesi_saat = int(cfg.ortam.gunoncesi_saat)
 
         self._p_max = float(cfg.batarya.p_max_kw)
         self._soc_baslangic = float(cfg.batarya.soc_baslangic)
@@ -239,12 +260,14 @@ class IsyeriOrtami:
     def _sifirla_toplamlar(self) -> None:
         self._t_fatura = self._t_demant = self._t_yipranma = 0.0
         self._t_ev_ceza = self._t_gec_ceza = 0.0
+        self._t_depo_ceza = 0.0
         self._t_fatura_ref = 0.0
         self._ist = {
             "ev_gelen": 0, "ev_reddedilen": 0, "ev_hizmet": 0, "ev_hedefe_ulasan": 0,
             "ev_eksik_kwh": 0.0, "ev_istenen_kwh": 0.0, "ev_verilen_kwh": 0.0,
             "makine_gecikme_saat": 0, "is_gelen": 0, "is_tamamlanan": 0,
             "makine_calisma_saat": 0,
+            "depo_kwh": 0.0, "depo_ihlal_saat": 0, "depo_ihlal_c_saat": 0.0,
         }
 
     def _gun_al(self, indeks: int):
@@ -305,10 +328,19 @@ class IsyeriOrtami:
         for v in self._ev_var[saat]:
             ev.append(None if v < 0 else EvGozlem(self._ev_kalan[v], self._araclar[v].ayrilis_saat - saat))
         mk = tuple(self._mak_gozlem(m, saat) for m in range(self._n_mak))
-        ft = tuple(self._tf[s:s + 24]) if self._tf is not None else None
-        fv = tuple(self._tv[s:s + 24]) if self._tv is not None else None
+        ft = fv = None
+        if self._tf is not None:
+            ft = self._tf[s:s + 24]
+            if self._gunoncesi_saat and s < self._gunoncesi_saat:
+                # Yarının fiyatı henüz yayımlanmadı: yarının saatleri bugünün aynı saatiyle doldurulur.
+                ft = ft[:24 - s] + self._tf[:s]
+            ft = tuple(ft)
+        if self._tv is not None:
+            fv = tuple(self._tv[s:s + 24])
         return IsyeriGozlem(self._soc, self._tuk[s], self._ges[s], self._ofiyat[s], s,
-                            self._tepe, tuple(ev), mk, ft, fv)
+                            self._tepe, tuple(ev), mk, ft, fv,
+                            self._t_depo if self._depo else None, self._tdis[s], self._hs,
+                            self._gun.ay_gunu if self._gun is not None else None)
 
     def reset(self, gun_indeksi: int | None = None) -> IsyeriGozlem:
         """Yeni bir gün başlatır, saat 0 gözlemini döndürür.
@@ -339,6 +371,10 @@ class IsyeriOrtami:
         self._ofiyat = gun.gozlenen_fiyat.tolist()
         if not devam:
             self._soc = self._soc_baslangic
+            self._t_depo = float(self._dcfg.t_baslangic)
+        self._hs = bool(gun.hafta_sonu)
+        self._tdis = (list(map(float, gun.dis_sicaklik)) if gun.dis_sicaklik is not None
+                      else [15.0] * _GUN_SAATI)
         self._saat = 0
         self._adim = 0
         if gun.ay_gunu == 0:
@@ -387,8 +423,10 @@ class IsyeriOrtami:
         # Göreli ödül referansı: hiçbir şey yönetilmeseydi (bataryasız, kontrolsüz esnek yük) saatlik fatura.
         ev_ref = (kontrolsuz_ev_profili(gun.araclar, self._cfg.ev) if self._n_ev else [0.0] * _GUN_SAATI)
         mk_ref = (kontrolsuz_makine_profili(gun.isler, self._cfg.makine) if self._n_mak else [0.0] * _GUN_SAATI)
+        dp_ref = (depo_kontrolsuz_profil(self._dcfg.t_hedef, self._tdis, self._hs, self._dcfg)
+                  if self._depo else [0.0] * _GUN_SAATI)
         for t in range(_GUN_SAATI):
-            net = self._tuk[t] + float(ev_ref[t]) + float(mk_ref[t]) - self._ges[t]
+            net = self._tuk[t] + float(ev_ref[t]) + float(mk_ref[t]) + dp_ref[t] - self._ges[t]
             self._fatura_ref[t] = (net * self._gfiyat[t] if net > 0.0 else net * self._satis_fiyati)
         return self._gozlem(0)
 
@@ -454,7 +492,7 @@ class IsyeriOrtami:
         """
         if self._bitti:
             raise BolumBittiHatasi("Bölüm bitti; step() için önce reset() çağırın")
-        ev_s, mak_c, bat = _eylem_coz(eylem, self._n_ev, len(self._ev_oran), self._n_mak)
+        ev_s, mak_c, bat, dep = _eylem_coz(eylem, self._n_ev, len(self._ev_oran), self._n_mak, self._n_depo)
 
         saat = self._saat
         tuketim, ges, gercek_fiyat = self._tuk[saat], self._ges[saat], self._gfiyat[saat]
@@ -480,9 +518,23 @@ class IsyeriOrtami:
             calisan.append(c)
             mk_kw += self._mak_guc[m] if c else self._bekleme
 
+        # 2b) Soğuk depo fiziği
+        depo_kw = 0.0
+        t_depo_yeni = self._t_depo
+        depo_ceza = 0.0
+        sapma = 0.0
+        if self._depo:
+            d = self._dcfg
+            if dep < 0:
+                dep = depo_kontrolcu(self._t_depo, self._tdis[saat], d.t_hedef, saat, self._hs, d)
+            depo_kw = d.seviyeler[dep] * d.p_max_kw
+            t_depo_yeni = depo_adim(self._t_depo, self._tdis[saat], depo_kw, saat, self._hs, d)
+            sapma = depo_ihlal(t_depo_yeni, d)
+            depo_ceza = d.ceza_tl_c_saat * sapma
+
         # 3) Batarya ve güç dengesi
         b = self._batarya.uygula(self._soc, istenen)
-        net = tuketim + ev_kw + mk_kw + b.sarj_bus_kw - ges - b.desarj_bus_kw
+        net = tuketim + ev_kw + mk_kw + depo_kw + b.sarj_bus_kw - ges - b.desarj_bus_kw
         cekis = net if net > 0.0 else 0.0
         satis = -net if net < 0.0 else 0.0
 
@@ -502,11 +554,11 @@ class IsyeriOrtami:
                       if any(j[0] > 0 and j[2] <= saat for j in self._isler[m]))
         gec_ceza = self._gec_ceza * gec_say
 
-        toplam = fatura + demant + yipranma + ev_ceza + gec_ceza
+        toplam = fatura + demant + yipranma + ev_ceza + gec_ceza + depo_ceza
         odul = -(toplam + (self._dem_carpan - 1.0) * demant)
         if self._odul_goreli:
             odul = -((fatura - self._fatura_ref[saat]) + self._dem_carpan * demant
-                     + self._yip_carpan * yipranma + ev_ceza + gec_ceza)
+                     + self._yip_carpan * yipranma + ev_ceza + gec_ceza + depo_ceza)
 
         if not all(math.isfinite(x) for x in (fatura, demant, yipranma, ev_ceza, gec_ceza, odul, b.yeni_soc)):
             raise MaliyetHatasi(f"Sonlu olmayan maliyet: fatura={fatura}, demant={demant}, "
@@ -530,6 +582,12 @@ class IsyeriOrtami:
                 if is_[0] <= 0:
                     self._ist["is_tamamlanan"] += 1
         self._soc = b.yeni_soc
+        self._t_depo = t_depo_yeni
+        self._ist["depo_kwh"] += depo_kw
+        if sapma > 0.0:
+            self._ist["depo_ihlal_saat"] += 1
+            self._ist["depo_ihlal_c_saat"] += sapma
+        self._t_depo_ceza += depo_ceza
         self._tepe = yeni_tepe
         self._adim += 1
         self._saat = saat + 1
@@ -544,7 +602,8 @@ class IsyeriOrtami:
 
         self.son_bilgi = {
             "cekis_kw": cekis, "satis_kw": satis, "tuketim_kw": tuketim, "ges_kw": ges,
-            "ev_kw": ev_kw, "makine_kw": mk_kw,
+            "ev_kw": ev_kw, "makine_kw": mk_kw, "depo_kw": depo_kw, "depo_sicaklik": t_depo_yeni,
+            "depo_ceza_tl": depo_ceza,
             "batarya_kw": b.uygulanan_kw, "istenen_kw": b.istenen_kw, "kisitlandi": b.kisitlandi,
             "fatura_tl": fatura, "demant_tl": demant, "yipranma_tl": yipranma,
             "ev_ceza_tl": ev_ceza, "gecikme_ceza_tl": gec_ceza,
@@ -567,8 +626,9 @@ class IsyeriOrtami:
             "yipranma": self._t_yipranma,
             "ev_ceza": self._t_ev_ceza,
             "gecikme_ceza": self._t_gec_ceza,
+            "depo_ceza": self._t_depo_ceza,
             "toplam": (self._t_fatura + self._t_demant + self._t_yipranma
-                       + self._t_ev_ceza + self._t_gec_ceza),
+                       + self._t_ev_ceza + self._t_gec_ceza + self._t_depo_ceza),
             "fatura_referans": self._t_fatura_ref,
             "ev_gelen": i["ev_gelen"], "ev_reddedilen": i["ev_reddedilen"],
             "ev_hizmet": hizmet, "ev_hedefe_ulasan": i["ev_hedefe_ulasan"],
@@ -578,4 +638,6 @@ class IsyeriOrtami:
             "makine_gecikme_saat": i["makine_gecikme_saat"],
             "is_gelen": i["is_gelen"], "is_tamamlanan": i["is_tamamlanan"],
             "makine_calisma_saat": i["makine_calisma_saat"],
+            "depo_kwh": i["depo_kwh"], "depo_ihlal_saat": i["depo_ihlal_saat"],
+            "depo_ihlal_c_saat": i["depo_ihlal_c_saat"],
         }

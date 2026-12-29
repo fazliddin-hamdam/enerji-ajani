@@ -258,6 +258,9 @@ class OrtamCfg:
     bilgi_seviyesi: int = 0
     gunoncesi_fiyat_std: float = 0.10     # gün-öncesi fiyat tahmininin log-hatası
     varis_tahmin_std: float = 0.7         # saatlik varış adedi tahmin hatası (adet)
+    # v4 (gerçek veri): yarının gün-öncesi fiyatı bu saatten itibaren bilinir (EPİAŞ PTF'yi ~14:00'te yayımlar).
+    # Önceki saatlerde yarının bilinmeyen saatleri bugünün aynı saatiyle doldurulur. 0 = yarın hep biliniyor (v3).
+    gunoncesi_saat: int = 0
 
     def dogrula(self) -> None:
         """Olasılık, oran, ay uzunluğu ve 24 saatlik profilleri denetler.
@@ -268,6 +271,8 @@ class OrtamCfg:
             raise _hata("ortam.bilgi_seviyesi", self.bilgi_seviyesi, "0, 1 veya 2")
         _aralik("ortam.gunoncesi_fiyat_std", self.gunoncesi_fiyat_std, 0.0, 2.0)
         _aralik("ortam.varis_tahmin_std", self.varis_tahmin_std, 0.0, 10.0)
+        if not _tam_sayi_mi(self.gunoncesi_saat) or not 0 <= self.gunoncesi_saat <= 24:
+            raise _hata("ortam.gunoncesi_saat", self.gunoncesi_saat, "0..24 arası tam sayı")
         _aralik("ortam.tepe_baslangic_kw", self.tepe_baslangic_kw, 0.0, math.inf)
         _aralik("ortam.demant_egitim_carpan", self.demant_egitim_carpan, 0.0, math.inf)
         _aralik("ortam.fiyat_gun_std", self.fiyat_gun_std, 0.0, 2.0)
@@ -606,6 +611,60 @@ class MakineCfg:
 
 
 @dataclass(frozen=True)
+class DepoCfg:
+    """Soğuk depo (v4, termal yük): dış sıcaklığa bağlı ısı kazancı, kompresörle soğutma, ısıl kütle.
+
+    Isıl model (adım 1 saat, °C ve kWh_ısıl):
+        T' = T + (UA * (T_ortam - T) - COP(T_dış) * P_el) / C,   T_ortam = max(T_dış, ortam_min_c)
+    Depo bina içindedir: kışın ortam ``ortam_min_c``nin altına inmez (dış hava depoyu dondurmaz); kondenser
+    dışarıdadır, verim (COP) dış sıcaklığa bağlıdır.
+    UA iş saatlerinde (kapı açılıp kapanıyor) ``ua_is_kw_c``, diğer saatlerde ``ua_kw_c``. COP dış sıcaklıkla
+    düşer: COP = clip(cop_ref - cop_egim * (T_dış - 10), cop_min, cop_max). Kompresör ``seviyeler`` x ``p_max_kw``
+    çeker. Depo sıcaklığı [t_min, t_max] bandı dışına çıkarsa her °C-saat için ``ceza_tl_c_saat`` (ürün
+    kalitesi riski; VARSAYIM) yazılır. Isıl kütle bir enerji deposudur: önceden soğutmak ucuz saate kaydırmaktır.
+    Sıcaklık günler arası taşınır.
+    """
+
+    etkin: bool = False
+    c_kwh_c: float = 60.0
+    ua_kw_c: float = 0.7
+    ua_is_kw_c: float = 1.6
+    ortam_min_c: float = 10.0
+    is_saati: tuple = (8, 18)            # hafta içi [başlangıç, bitiş) kapı trafiği
+    p_max_kw: float = 25.0
+    seviyeler: tuple = (0.0, 0.25, 0.5, 0.75, 1.0)
+    cop_ref: float = 4.0
+    cop_egim: float = 0.07
+    cop_min: float = 1.5
+    cop_max: float = 4.5
+    t_min: float = 1.0
+    t_max: float = 5.0
+    t_hedef: float = 3.0
+    t_baslangic: float = 3.0
+    ceza_tl_c_saat: float = 40.0
+
+    def dogrula(self) -> None:
+        """Isıl parametreleri, bandı ve seviye listesini denetler."""
+        if not isinstance(self.etkin, bool):
+            raise _hata("depo.etkin", self.etkin, "bool")
+        for ad in ("c_kwh_c", "ua_kw_c", "ua_is_kw_c", "p_max_kw", "cop_ref", "cop_min", "cop_max"):
+            _aralik(f"depo.{ad}", getattr(self, ad), 0.0, math.inf, alt_dahil=False)
+        _aralik("depo.cop_egim", self.cop_egim, 0.0, math.inf)
+        _aralik("depo.ceza_tl_c_saat", self.ceza_tl_c_saat, 0.0, math.inf)
+        if not self.cop_min <= self.cop_max:
+            raise _hata("depo.cop_min", self.cop_min, "cop_max değerinden büyük olmayan")
+        if not self.t_min < self.t_hedef < self.t_max:
+            raise _hata("depo.t_hedef", self.t_hedef, "t_min < t_hedef < t_max")
+        a, b = self.is_saati
+        if not (_tam_sayi_mi(a) and _tam_sayi_mi(b) and 0 <= a < b <= 24):
+            raise _hata("depo.is_saati", self.is_saati, "0 <= başlangıç < bitiş <= 24 tam sayılar")
+        s = self.seviyeler
+        if (not isinstance(s, (tuple, list)) or len(s) < 2 or float(s[0]) != 0.0 or float(s[-1]) != 1.0
+                or any(not x < y for x, y in zip(s, s[1:]))):
+            raise _hata("depo.seviyeler", s, "0.0 ile başlayıp 1.0 ile biten, artan en az 2 sayı")
+
+
+@dataclass(frozen=True)
 class DPIzgara:
     """Dinamik programlama ızgarası; küçük tutulur (hafif makine için).
 
@@ -642,6 +701,7 @@ class Yapilandirma:
     dp_etkin: bool = True
     ev: EVCfg = field(default_factory=EVCfg)
     makine: MakineCfg = field(default_factory=MakineCfg)
+    depo: DepoCfg = field(default_factory=DepoCfg)
 
     def dogrula(self) -> "Yapilandirma":
         """Tüm bölümleri sırayla doğrular.
@@ -650,7 +710,7 @@ class Yapilandirma:
         parametreyi belirten ``YapilandirmaHatasi`` fırlatır.
         """
         for ad in ("tarife", "batarya", "ortam", "ayriklastirma", "ogrenme",
-                   "temel_politika", "esnek_yuk", "dp_izgara", "ev", "makine"):
+                   "temel_politika", "esnek_yuk", "dp_izgara", "ev", "makine", "depo"):
             bolum = getattr(self, ad)
             if not hasattr(bolum, "dogrula"):
                 raise _hata(ad, bolum, "geçerli yapılandırma bölümü")
